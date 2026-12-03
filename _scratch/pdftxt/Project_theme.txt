@@ -1,0 +1,336 @@
+Gheorghe Asachi Technical University of Iasi
+
+Faculty of Automatic Control and Computer Engineering
+
+”Modelling and Predictive Control”
+Project works
+Master Study Programme: Machine Learning, Robotics and Control
+Year of Study: II
+
+Assoc. prof. dr. eng. Anca MAXIM
+Email: anca.maxim@academic.tuiasi.ro
+
+”Modelling and Predictive Control” – Project Works
+
+Theme: Designing of control structures with predictive controllers
+Considering the model of a vehicle drivetrain,
+design two control structures with predictive controllers
+starting from the input-output model of the process
+and the state-space model of the process, respectively.
+
+2
+
+”Modelling and Predictive Control” – Project Works
+
+Theme: Designing of control structures with predictive controllers
+• Driveline modeling
+
+Fig. 1. Vehicle drivetrain structure
+
+• Advanced control methods
+
+increased performance
+fuel economy
+safety
+comfort
+
+• Driveline oscillations -> reduced driveability -> oscillations damping
+3
+
+”Modelling and Predictive Control” – Project Works
+
+Theme: Designing of control structures with predictive controllers
+The two mass model illustrated in Fig. 2,
+which is a schematic representation of a simplified
+drivetrain with engaged clutch, has two inertias,
+one for the engine and gearbox, Jeg, and the other
+one representing the contributions from the
+
+Fig. 2. Drivetrain schematic representation
+
+vehicle and from the driving wheels, Jv, connected
+through a flexible driveshaft.
+
+4
+
+”Modelling and Predictive Control” – Project Works
+
+Theme: Designing of control structures with predictive controllers
+The engine generates a torque, i.e., Te,
+which is the control signal and assumed to be
+available on demand. The engine torque is
+requested from the engine controller unit and
+obtained by modulating spark timing and airflow
+
+Fig. 2. Drivetrain schematic representation
+
+and is transmitted towards the wheels through the
+driveline.
+
+5
+
+”Modelling and Predictive Control” – Project Works
+
+Theme: Designing of control structures with predictive controllers
+The drivetrain flexibility is given by the
+driveshaft and the halfshafts, which transmit the
+received torque from the gearbox to the wheels.
+The driving wheels are the final
+components of the drivetrain, which have the
+
+Fig. 2. Drivetrain schematic representation
+
+purpose of moving the vehicle by defeating the
+friction forces with the road surface and the
+aerodynamic drag.
+6
+
+”Modelling and Predictive Control” – Project Works
+
+Theme: Designing of control structures with predictive controllers
+The engine speed dynamics, modeled as a single
+inertia system, are described by
+Te − beωe − T f / itot
+• J eg ω e =
+Jg
+
+where J eg=: J e + 2
+
+itot
+
+is the equivalent inertia of
+
+the engine-gearbox subsystem and itot := ig i f is the
+overall transmission ratio from the gearbox and
+the final reduction gear. The torque in the
+driveshaft, which is modeled as a spring and
+damper system, can be expressed as
+
+Fig. 2. Drivetrain schematic representation
+
+Note that: θe = ωe
+
+θw = ωw
+
+=
+T f b f (ωe / itot − ωw ) + k f (θ e / itot − θ w )
+7
+
+”Modelling and Predictive Control” – Project Works
+
+Theme: Designing of control structures with predictive controllers
+Analogously, the wheel and vehicle body dynamics
+are modeled as a single inertia with
+T f Tload
+• J vω w =−
+
+and the tire was accounted as a rolling element
+without slip vv = rwωw
+
+Fig. 2. Drivetrain schematic representation
+
+The vehicle inertia can be obtained by adding the
+wheel inertia to the equivalent inertia of the
+vehicle mass
+J=
+J w + mv rw2
+v
+8
+
+”Modelling and Predictive Control” – Project Works
+
+Theme: Designing of control structures with predictive controllers
+The load torque is modeled as
+Tload= Tairdrag + Troll + Tgrade
+
+where the aerodynamic drag torque of the vehicle
+body, the rolling torque of the tires and the torque
+due to the road grade are given as
+Tairdrag = 0.5 ρair A f cd vv2 rw
+
+Fig. 2. Drivetrain schematic representation
+
+Troll = cr mv g cos( χ road )rw
+
+Tgrade = mv g sin( χ road )rw
+
+To avoid unnecessary complications, only the term given by the aerodynamic drag torque is
+considered. Furthermore, instead of the nonlinear function that describes the aerodynamic
+drag torque, a linear approximation will be used with Tairdrag = baωw
+9
+
+”Modelling and Predictive Control” – Project Works
+
+Theme: Designing of control structures with predictive controllers
+The engine torque (control input) is restricted by
+lower and upper bounds and by a torque rate
+constraint
+max
+0 ≤ u (t ) ≤ Te
+
+−Te∆ ≤ u (t ) ≤ Te∆
+
+Also, the engine and wheel speeds are bounded
+ωemin ≤ x1 (t ) ≤ ωemax
+
+Fig. 2. Drivetrain schematic representation
+
+ωwmin ≤ x2 (t ) ≤ ωwmax
+
+In the designing phase, consider the engine speed, the wheel speed (controlled output) and
+the torsion in the driveshaft, also called axle wrap, as state variables
+=
+x1 ωe , =
+x2 ωw , =
+x3
+
+θe
+
+itot
+
+− θw
+
+10
+
+”Modelling and Predictive Control” – Project Works
+
+Theme: Designing of control structures with predictive controllers
+The values of the parameters that
+should be used in the simulations
+are given in Table 1.
+
+11
+
+”Modelling and Predictive Control” – Project Works
+
+Theme: Designing of control structures with predictive controllers
+60
+
+Modeling validation graphs for Ts = 0.01s
+Wheel speed [rad/s]
+
+50
+
+120
+
+110
+
+30
+20
+
+I/O - continuous-time
+SS - continuous-time
+I/O - discrete-time
+SS - discrete-time
+
+10
+
+100
+
+0
+
+90
+
+0
+
+5
+
+10
+
+15
+Time [s]
+
+25
+
+20
+
+30
+
+5
+
+80
+
+4
+Wheel speed [rad/s]
+
+Engine torque [Nm]
+
+40
+
+70
+
+60
+
+3
+2
+I/O - continuous-time
+SS - continuous-time
+I/O - discrete-time
+SS - discrete-time
+
+1
+
+50
+
+0
+
+5
+
+10
+
+15
+Time [s]
+
+20
+
+25
+
+30
+
+0
+0
+
+0.1
+
+0.2
+
+0.3
+
+0.4
+
+0.5
+Time [s]
+
+0.6
+
+0.7
+
+0.8
+
+0.9
+
+1
+
+12
+
+”Modelling and Predictive Control” – Project Works
+
+Theme: Designing of control structures with predictive controllers
+Stage
+Stage name
+Delivery
+1 Process modelling (input-output and state-space) and model validation Week 2
+2 Predictive controller design for the input-output model
+Week 4
+3 Predictive controller implementation for the input-output model
+Week 6
+4 Predictive controller design for the state-space model
+Week 8
+5 Predictive controller implementation for the state-space model
+Week 12
+6 Completion and final project delivery
+Week 14
+
+13
+
+

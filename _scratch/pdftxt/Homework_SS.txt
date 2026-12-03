@@ -1,0 +1,35 @@
+Gheorghe Asachi Technical University of Iasi
+
+Faculty of Automatic Control and Computer Engineering
+Master Study Programme: Machine Learning, Robotics and Control
+
+HOMEWORK 1
+Consider the state-space model:
+ x  Ax  Bu
+
+ y  Cx  Du
+
+where
+ 27.47 0.08
+5.81
+A
+;
+B
+
+
+ 0  ; C   0 1 ; D  0.
+ 345.07 1.11
+
+
+
+Using a sampling period of 0.02s and a control horizon N  2 ,
+determine
+the
+state-space
+MPC
+control
+law
+considering
+Q  0.1I 2 ; P  I 2 ; R  2 .
+
+

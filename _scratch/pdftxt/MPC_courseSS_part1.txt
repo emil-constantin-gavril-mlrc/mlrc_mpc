@@ -1,0 +1,2880 @@
+Gheorghe Asachi Technical University of Iasi
+
+Faculty of Automatic Control and Computer Engineering
+
+Master Study Programme:
+Year of Study:
+
+Email:
+
+Outline
+
+2
+
+Outline
+
+3
+
+Ch1. Introduction in SS-MPC
+Digital control
+
+Ch1.1 State-space models
+
+§ Sample period is T. Sample number is k. Time is t.
+§ s(t) → continuous time signal
+§ s(kT) → discrete time signal (s(k))
+4
+
+Ch1. Introduction in SS-MPC
+Continuous-time
+
+§ A linear continuous time (CT) state-space system:
+
+Ch1.1 State-space models
+
+x  Ac x  Bc u
+y  Cc x  Dc u
+
+§
+
+z  Hc x
+x   n → state vector
+
+§ u   m → input vector (manipulated variables)
+p
+§ y   → output vector (measured variables)
+§
+
+z   q → controlled variables
+
+§ In many cases, H=C, so that y=z
+5
+
+Ch1. Introduction in SS-MPC
+Discrete-time
+
+Ch1.1 State-space models
+
+§ With a ZOH at the output of the controller:
+u(t) = u(kT) for the interval kT ≤ t ≤ ( k+1)T
+§ The discrete time (DT) state-space model
+x  kT  T   Ax  kT   Bu  kT 
+y  kT   Cx  kT   Du  kT 
+z  kT   Hx  kT 
+
+is an exact representation of the sampled CT system if
+Ae
+
+AcT
+
+
+
+T
+
+
+
+, B   e Ac d Bc
+0
+
+6
+
+Ch1. Introduction in SS-MPC
+Discrete-time
+
+§
+
+§
+
+Ch1.1 State-space models
+
+With a ZOH at the output of the controller an exact representation of
+the CT system can be obtained if:
+•
+
+the CT system is linear, or
+
+•
+
+the CT system is linear with input saturation
+
+It is generally not possible to get an exact DT representation for a
+nonlinear CT system:
+
+x  f  x, u 
+y  h  x, u 
+
+§
+
+For a nonlinear model, a DT approximation or numerical integration
+can be used to find x(kT)
+7
+
+Ch1. Introduction in SS-MPC
+Stabilizability and detectability
+
+Ch1.1 State-space models
+§ Definition (stabilizability): The matrix pair (A, B) is stabilizable if there exists a matrix K
+such that (A+BK) is stable.
+§ Definition (detectability): The matrix pair (C, A) is detectable if there exists a matrix L
+such that (A+LC) is stable.
+Properties testing
+
+
+
+
+
+§ Let  : i  A  : i  A   1 be the set of eigenvalues on or outside the unit circle:
+§ Proposition (stabilizability): The pair (A, B) is stabilizable if and only if matrix
+full row rank for all
+ 
+§ Proposition (detectability): The pair (C, A) is detectable if and only if matrix 
+
+is full column rank for all   
+
+
+  A   I  B is a
+A  I 
+
+C 
+8
+
+Ch1. Introduction in SS-MPC
+
+§ Advantages:
+§
+
+§
+§
+
+Motivation
+
+Ch1.2 State-space MPC strategy
+
+Flexible process modeling
+
+•
+•
+•
+
+multivariable
+linear or nonlinear
+deterministic, stochastic or fuzzy
+
+•
+
+physical, safety, environmental, economical
+
+•
+
+horizon dependent, cost function optimization
+
+Incorporates constraints on states and inputs
+Optimal performances in closed loop
+
+§ Disadvantages:
+§
+
+Requires online optimization
+
+•
+
+nonlinear/uncertain processes → computational power
+9
+
+Ch1. Introduction in SS-MPC
+Constraints
+
+§ All physical systems have constraints:
+•
+
+Ch1.2 State-space MPC strategy
+
+Physical constraints
+(actuator limits)
+
+•
+
+Performance constraints
+(overshoot)
+
+•
+
+Safety constraints
+(temperature/pressure limits)
+
+§ Optimal operating points are often near constraints
+§ Most control methods address constraints a posteriori:
+•
+
+Anti-windup methods, “trial and error”
+10
+
+Ch1. Introduction in SS-MPC
+Optimal operation and constraints
+
+§
+
+§
+
+C
+
+Classical control:
+
+Ch1.2 State-space MPC strategy
+
+•
+
+Does not take constraints into account
+
+•
+
+Reference far from constraints
+
+•
+
+Suboptimal operation
+
+Predictive control:
+§
+
+Takes constraints into account from the design phase
+
+§
+
+Reference close to constraints
+
+§
+
+Improved operation
+
+11
+
+Ch1. Introduction in SS-MPC
+Receding horizon principle
+
+Ch1.2 State-space MPC strategy
+
+12
+
+Ch1. Introduction in SS-MPC
+Receding horizon principle
+
+Ch1.2 State-space MPC strategy
+
+13
+
+Ch1. Introduction in SS-MPC
+Receding horizon principle
+
+Ch1.2 State-space MPC strategy
+
+14
+
+Ch1. Introduction in SS-MPC
+Receding horizon principle
+
+Ch1.2 State-space MPC strategy
+
+15
+
+Ch1. Introduction in SS-MPC
+Summary
+
+§
+
+Predictive control <=> receding horizon principle
+
+§
+
+At each sampling period, the predictive controller:
+
+Ch1.2 State-space MPC strategy
+
+1) Takes a measurement of the system state/output
+2) Computes a finite horizon control sequence that:
+a) Uses an internal model to predict system behaviour
+b) Minimizes some cost function
+c) Doesn’t violate any constraint
+
+3) Implements the first part of the optimal sequence
+
+§
+
+=> This is a feedback control law
+16
+
+Ch1. Introduction in SS-MPC
+
+§ Is it a new idea ?
+
+Properties
+
+•
+
+NO – standard optimal control with finite horizon
+
+•
+
+YES – on-line optimization
+
+Ch1.2 State-space MPC strategy
+
+§ Main problems
+•
+
+The optimization has to be fast enough
+
+•
+
+Satisfying constraints for infinite horizon
+
+•
+
+The resulting control law may not be stable
+
+§ Advantages:
+•
+
+Systematic method of considering the constraints
+
+•
+
+Flexible performance specifications
+17
+
+Outline
+
+18
+
+Outline
+
+19
+
+Ch2. State-space MPC
+Assumptions
+
+§
+
+DT system
+
+Ch2.1 Unconstrained predictive control
+
+x  k  1  Ax  k   Bu  k 
+y  k   Cx  k 
+
+§
+
+Assumptions:
+
+z  k   Hx  k 
+
+•
+
+(A,B) is stabilizable and (C,A) detectable
+
+•
+
+C = I => state feedback
+
+•
+
+H = C => all outputs/states are controlled variables
+
+o
+
+Goal is to regulate the states around the origin
+
+o
+
+No delays, disturbances, model errors, noise
+20
+
+Ch2. State-space MPC
+
+§
+
+State-space control
+
+Ch2.1 Unconstrained predictive control
+
+Given the DT system model
+x  k  1  Ax  k   Bu  k 
+
+the problem is to design a state feedback control law u(k) = Kx(k)
+such that the origin of the closed-loop system
+x  k  1   A  BK  x  k 
+
+is globally asymptotically stable => requires that (A+BK) is stable
+21
+
+Ch2. State-space MPC
+LQR
+
+§
+
+Ch2.1 Unconstrained predictive control
+
+Problem: Given an initial state x(0) at time k=0, compute and implement
+an input sequence
+
+u  0  , u 1 ,...,
+that minimizes the infinite horizon cost function
+
+  x  k  Qx  k   u  k  Ru  k  
+
+
+T
+
+T
+
+k 0
+
+•
+
+The state weight Q   0 penalizes non-zero states
+
+•
+
+The input weight R   0 penalizes non-zero inputs
+
+•
+
+Generally Q and R are diagonal and positive definite
+22
+
+Ch2. State-space MPC
+LQR
+
+Ch2.1 Unconstrained predictive control
+
+§ The infinite horizon LQR problem has an infinite number of decision
+variables
+
+u  0  , u 1 ,...,
+§ A simple and closed form solution exists if
+•
+
+Q is positive semidefinite (Q   0 )
+
+•
+
+R is positive definite ( R  0)
+
+•
+
+1
+
+The pair Q 2 , A  is detectable
+
+
+
+
+
+§ A finite horizon version of the LQR problem with the same assumptions as
+above will be solved for use in MPC
+23
+
+Ch2. State-space MPC
+Receding horizon principle
+
+1.
+
+Ch2.1 Unconstrained predictive control
+
+Obtain measurements of current state x.
+
+24
+
+Ch2. State-space MPC
+Receding horizon principle
+
+1.
+2.
+
+Ch2.1 Unconstrained predictive control
+
+Obtain measurements of current state x.
+Compute optimal finite horizon input sequence u0*  x  , u1*  x  ,..., u *N 1  x 
+
+25
+
+Ch2. State-space MPC
+Receding horizon principle
+
+1.
+2.
+3.
+
+Ch2.1 Unconstrained predictive control
+
+Obtain measurements of current state x.
+Compute optimal finite horizon input sequence u0*  x  , u1*  x  ,..., u *N 1  x 
+Implement first part of optimal input sequence k  x  : u0*  x 
+26
+
+Ch2. State-space MPC
+Receding horizon principle
+
+1.
+2.
+3.
+4.
+
+Ch2.1 Unconstrained predictive control
+
+Obtain measurements of current state x.
+Compute optimal finite horizon input sequence u0*  x  , u1*  x  ,..., u *N 1  x 
+Implement first part of optimal input sequence k  x  : u0*  x 
+Return to step 1.
+27
+
+Ch2. State-space MPC
+
+§
+
+Finite horizon optimal control Ch2.1 Unconstrained predictive control
+
+Problem: Given an initial state x = x(k), compute a finite horizon input sequence
+
+u0 , u1 ,..., uN 1
+that minimizes the finite horizon cost function
+N 1
+
+V  x,  u0 ,..., uN 1    x PxN    xiT Qxi  uiT Rui 
+T
+N
+
+where
+
+i 0
+
+x0  x
+xi 1  Axi  Bui , i  0,1,..., N  1
+
+§
+
+V(∙) is a function of the initial state x and the first N inputs ui and
+not the time index k or the predicted states xi
+
+28
+
+Ch2. State-space MPC
+
+§ Terminology
+
+Finite horizon optimal control Ch2.1 Unconstrained predictive control
+
+•
+
+The vector xi is the prediction of x  k  i  given the current state x  k  and the
+inputs u  k  i   ui for all i  0,1,..., N  1
+
+•
+
+N   is the control horizon
+
+•
+
+The matrix P   nn is the terminal weight, with P   0
+
+§ The stability and performance of a receding horizon control law based on
+this problem is determined by the parameters Q, R, P and N
+
+29
+
+Ch2. State-space MPC
+Notations
+
+Ch2.1 Unconstrained predictive control
+
+§ Define the stack vectors U   Nm and X   Nn as
+ u0 
+ x1 
+
+
+ 
+ u1 
+ x2 
+U :  u2  ,
+X :  x3  ,
+
+
+ 
+  
+  
+u 
+x 
+ N 1 
+ N
+§ Note that ui   m and xi   n , and that x  x0  x  k  is known.
+
+§ Can define stacked output Y   Np and controlled variables Z   Nq
+in a similar way.
+30
+
+Ch2. State-space MPC
+Notations
+
+Ch2.1 Unconstrained predictive control
+
+§ The cost function is defined as
+N 1
+
+V  x, U   x PxN    x Qxi  u Rui 
+T
+N
+
+i 0
+
+T
+i
+
+T
+i
+
+§ The value function is defined as
+V *  x   min V ( x, U )
+U
+
+§ The optimal input sequence is defined as
+U *  x  : arg min V ( x, U )
+U
+
+: u0*  x  , u1*  x  ,..., u *N 1  x 
+31
+
+Ch2. State-space MPC
+Control law design
+
+Ch2.1 Unconstrained predictive control
+
+§ Step 1: Compute prediction matrices  and  such that
+
+X   x  U
+§ Step 2: Rewrite the cost function V(∙) in terms of x and U
+
+§ Step 3:Compute the gradient U V  x, U 
+
+§ Step 4: Set U V  x, U   0 and solve for U *  x 
+§ Step 5: The MPC control law is the first part of the optimal input
+sequence
+u*  x    I
+0  0 U *  x 
+0
+
+m
+
+§ When there are no constraints, it is possible to do this analytically.
+32
+
+Ch2. State-space MPC
+Step1: Construction of prediction matrices
+
+§ Want to find matrices  and  such that
+X   x  U
+
+Ch2.1 Unconstrained predictive control
+
+x1  Ax0  Bu0
+x2  Ax1  Bu1
+
+
+33
+
+Ch2. State-space MPC
+Step 1: Construction of prediction matrices
+
+§ Want to find matrices  and  such that
+X   x  U
+
+Ch2.1 Unconstrained predictive control
+
+x1  Ax0  Bu0
+x2  Ax1  Bu1
+x1  Ax0  Bu0
+
+
+
+x2  A  Ax0  Bu0   Bu1  A2 x0  ABu0  Bu1
+
+xN  A N x0  A N 1 Bx0    ABu N  2  Bu N 1
+34
+
+Ch2. State-space MPC
+Step 1: Construction of prediction matrices
+
+§ Collect terms to get the matrix form
+0
+ x1   A 
+ B
+   2
+
+B
+ x2    A  x   AB
+      0  
+
+   N
+ N 1
+N 2
+A B A B
+ xN   A 
+
+Ch2.1 Unconstrained predictive control
+
+ 0   u0 
+ u 
+ 0  1 
+    
+
+
+ B   u N 1 
+§ Recalling that x : x0 , the prediction matrices  and  are:
+ A
+ B
+ 2
+
+A
+AB
+
+
+
+ :
+,  :
+  
+ 
+ N
+ N 1
+A 
+A B
+
+0
+B
+
+
+ 0
+
+ 0
+ 
+
+N 2
+A B  B
+
+35
+
+Ch2. State-space MPC
+Step 2: Construction of cost function
+
+Ch2.1 Unconstrained predictive control
+
+§ Recall that the cost function is
+N 1
+
+V  x,U  : x Px N    xiT Qxi  u iT Ru i 
+T
+N
+
+i 0
+
+T
+
+T
+
+ x1   Q
+  x1   u0   R
+  u0 
+  
+ x   u  
+ u 
+x
+Q
+R
+ 2    1  
+ 1 
+ x0T Qx0   2  
+   
+      
+  
+Q
+R
+  
+ 
+
+  
+
+P   xN   u N 1  
+R   u N 1 
+ xN  
+
+§ Recalling x : x0 , these can be rewritten in matrix form as:
+V  x,U   x T Qx  X T X  U T U
+§ Note that: P   0 and Q   0     0
+R 0 0
+36
+
+Ch2. State-space MPC
+Step 2: Construction of cost function
+
+Ch2.1 Unconstrained predictive control
+
+§ Recall that
+
+V  x, U   x Qx  X X  U U
+T
+
+T
+
+T
+
+X   x  U
+V  x, U   x Qx   x  U    x  U   U T U
+T
+
+T
+
+ xT Qx  xT T x  U T T U  U T U
+ xT T U  U T T x
+ xT  Q  T   x  U T    T   U  2U T T x
+37
+
+Ch2. State-space MPC
+Steps 3 & 4: Finding the solution
+
+Ch2.1 Unconstrained predictive control
+
+§ Recall that
+
+1 T
+V  x, U   U GU  U T Fx  xT  Q  T   x
+2
+
+where
+
+§
+
+G : 2    T    0,
+
+    0 si   0
+
+F : 2T 
+Important: this is a convex and quadratic form of U.
+•
+
+The unique and global minimum occurs at the point where
+U V  x, U   GU  Fx  0
+
+•
+
+The optimal input sequence is therefore U *  x   G 1 Fx
+38
+
+Ch2. State-space MPC
+Step 5: Predictive control law
+
+§ The optimal input sequence is
+U *  x   G 1 Fx
+
+Ch2.1 Unconstrained predictive control
+
+§ The MPC control law is defined by the first part of U *  x 
+*
+*
+u0  x    I m 0  0  U  x 
+§ Define
+K MPC    I m 0  0  G 1 F
+such that u  K MPC x .
+o This is a time invariant linear control law
+
+o It approximates the optimal infinite horizon control law
+39
+
+Ch2. State-space MPC
+Equivalence between LQR and MPC
+
+Ch2.1 Unconstrained predictive control
+
+§ The solution to the infinite horizon LQR problem is
+u  k   K LQR x  k 
+where
+
+K LQR    B PB  R  BT PA
+1
+
+T
+
+and P is the solution to the Algebraic Riccati Equation
+
+P  A PA  A PB  B PB  R  BT PA  Q
+T
+
+T
+
+T
+
+1
+
+§ If the terminal weight P in the finite cost function V(∙) is a solution to
+the Algebraic Riccati Equation above, then:
+K MPC  K LQR
+40
+
+Outline
+
+41
+
+Outline
+
+42
+
+Ch2. State-space MPC
+Variable constraints
+
+§
+
+Ch2.2 Constrained predictive control
+
+In practice, system variables are always constrained by:
+•
+
+Physical limitations
+Ø Input constraints (actuator limits)
+ü typically, active during transients
+
+Ø State constraints (reservoir capacities)
+ü can be active during transients or in steady state
+
+•
+
+Safety considerations (critical temperatures/pressures)
+
+•
+
+Performance specifications (limit overshoot)
+43
+
+Ch2. State-space MPC
+Variable constraints
+
+Ch2.2 Constrained predictive control
+
+1  y1  4
+
+1.5  y2  4
+1.5  y3  3
+2  y4  3
+
+§
+
+Clasify constraints (hard or soft):
+§
+
+2  y5  3
+
+Hard constraints must be satisfied at all the times, otherwise the problem
+is infeasible
+
+§
+
+Soft constraints can be violated to avoid infeasibility
+44
+
+Ch2. State-space MPC
+Systems with saturated input
+
+§
+
+A common system nonlinearity is input saturation.
+
+x  k  1  Ax  k   Bsat  u  k  
+
+§
+
+Ch2.2 Constrained predictive control
+
+ nonlinear
+
+y  k   Cx  k 
+Easily transformed into a constraint on a linear system:
+The i th  i 1,..., m  component of sat  u  is:
+
+ ui if ui  ui
+
+sat  u i : ui if ui  ui  ui
+
+ ui if ui  ui
+45
+
+Ch2. State-space MPC
+Constraint handling
+
+§
+
+Ch2.2 Constrained predictive control
+
+Sub-optimal methods to consider saturation:
+Ø Saturate the unconstrained control law
+(the constraints are ignored in the design phase of the controller)
+Ø Re-design an unconstrained control law
+(increasing the weighting factor for u in the performance criterion for optimal
+control)
+ØAnti-windup strategies
+(dynamically limit the controller state -> I component)
+
+46
+
+Ch2. State-space MPC
+LQR problem with constraints
+
+§
+
+Ch2.2 Constrained predictive control
+
+Problem: Given an initial state x(0) at time k=0, compute and implement
+an input sequence
+
+u  0  , u 1 ,...,
+
+that minimizes the infinite horizon cost function
+
+
+
+
+ x  k  Qx  k   u  k  Ru  k 
+k 0
+
+T
+
+T
+
+
+
+while guaranteeing that constraints are satisfied for all time.
+Ø it is usually impossible to solve this problem
+Ø predictive control provides and approximate solution
+Ø the MPC laws with constraints will be nonlinear
+47
+
+Ch2. State-space MPC
+
+§
+
+Optimal control with finite horizon and constraints Ch2.2 Constrained predictive control
+
+Problem: Given an initial state x = x(k), compute a finite horizon input
+sequence
+
+u0 , u1 ,..., uN 1
+that minimizes the finite horizon cost function
+N 1
+
+where
+
+xTN PxN    xiT Qxi  uiT Rui 
+i 0
+
+x0  x
+xi 1  Axi  Bui , i  0,1,..., N  1
+
+while guaranteeing all constraints are satisfied over the prediction horizon
+i  0,1,..., N
+48
+
+Ch2. State-space MPC
+Receding horizon principle
+
+1.
+
+Ch2.2 Constrained predictive control
+
+Obtain measurement of current output/state.
+
+49
+
+Ch2. State-space MPC
+Receding horizon principle
+
+1.
+2.
+
+Ch2.2 Constrained predictive control
+
+Obtain measurement of current output/state.
+Compute optimal finite horizon input sequence subject to constraints.
+
+50
+
+Ch2. State-space MPC
+Receding horizon principle
+
+1.
+2.
+3.
+
+Ch2.2 Constrained predictive control
+
+Obtain measurement of current output/state.
+Compute optimal finite horizon input sequence subject to constraints.
+Implement first part of optimal input sequence.
+51
+
+Ch2. State-space MPC
+Receding horizon principle
+
+1.
+2.
+3.
+4.
+
+Ch2.2 Constrained predictive control
+
+Obtain measurement of current output/state.
+Compute optimal finite horizon input sequence subject to constraints.
+Implement first part of optimal input sequence.
+Return to step 1.
+52
+
+Ch2. State-space MPC
+Prediction matrices
+
+Ch2.2 Constrained predictive control
+
+§ Recall that the sequence of predicted states X was solved in terms of
+the stacked inputs U
+0
+ 0   u0 
+ x1   A 
+ B
+   2
+
+
+
+
+x
+u
+A
+AB
+B
+
+0
+2
+ 
+x 
+ 1 
+      0  
+
+    
+   N
+
+ N 1
+
+N 2
+ A B A B  B   u N 1 
+ xN   A 
+or, defining x : x0 ,
+X   x  U .
+§ The matrices  and  are prediction matrices.
+
+53
+
+Ch2. State-space MPC
+Incorporating constraints
+
+Ch2.2 Constrained predictive control
+
+§ Now incorporate a set of linear inequality constraints
+on the predicted states xi and inputs ui
+M i xi  Ei ui  bi , for all i  0,1,..., N  1
+M N xN  bN .
+§ Many constraints take this form:
+•
+
+M i  0  input constraints only
+
+•
+
+Ei  0  state constraints only
+
+•
+
+Can include constraints on outputs or controlled variables.
+
+§ For simplicity, assume that
+Ei  E , M i  M si bi  b, for all i  0,1,..., N  1
+54
+
+Ch2. State-space MPC
+Incorporating constraints
+
+Ch2.2 Constrained predictive control
+
+§ Suppose that there are the following input and output constraints:
+ulow  ui  uhigh , i  0,1,..., N  1
+ylow  yi  yhigh , i  0,1,..., N
+
+§ Recalling that yi  Cxi , this is equivalent to:
+ ulow 
+ 0 
+ I 
+
+
+
+
+ 
+u
+ 0  x   I  u   high  , i  0,1,..., N  1
+i
+i
+  ylow 
+ C 
+ 0
+
+
+
+
+ 
+C 
+ 0
+ yhigh 
+
+§ Similar expression for terminal constraint (in terms of xN only).
+55
+
+Ch2. State-space MPC
+Incorporating constraints
+
+Ch2.2 Constrained predictive control
+
+§ From the previous example, the constraints can be written in the form:
+M i xi  Ei ui  bi , for all i  0,1,..., N  1
+by defining:
+
+M N xN  bN .
+ ulow 
+ 0 
+ I 
+
+
+
+
+ 
+u
+0 
+I 
+high 
+
+
+
+M i :
+, Ei :
+, bi :
+, i  0,1,..., N
+  ylow 
+ C 
+ 0
+
+
+
+
+ 
+C 
+ 0
+ yhigh 
+
+56
+
+Ch2. State-space MPC
+Incorporating constraints
+
+§ Taking all of the constraints together:
+ 0
+ M0 
+
+
+
+ 0  x   M1
+   0  
+
+
+
+ 0 
+ 0
+
+ 0 
+ E0
+  x1  
+ 0    
+ 
+
+     0
+  xN  
+ MN 
+0
+
+Ch2.2 Constrained predictive control
+
+
+0 
+ b0 
+  u0   b 
+
+ 
+  1
+ 
+
+  
+ EN 1  
+
+  u N 1   
+
+0 
+ bN 
+
+§ By appropriately defining , ,  and c  x : x0  yields:
+
+x  X   U  c.
+§ Next, X will be eliminated by using the prediction matrices.
+57
+
+Ch2. State-space MPC
+Incorporating constraints
+
+§ Substitute X  x  U in
+
+Ch2.2 Constrained predictive control
+
+x  X   U  c
+and collect terms. The constraints can be rewritten as:
+where J :   
+
+JU  c  Wx
+
+and W :   
+§ The constraints are now in terms of the input sequence U and
+the initial state x  x0  x  k  .
+58
+
+Ch2. State-space MPC
+Incorporating constraints
+
+§ In summary, the basic procedure is:
+
+Ch2.2 Constrained predictive control
+
+Ø Define linear inequalities in ui , xi , yi and zi
+Ø Write the constraints in the form:
+
+M i xi  Ei ui  bi , for all i  0,1,..., N  1
+M N xN  bN .
+Ø Stack the constraints to get them in the form:
+
+x  X   U  c.
+Ø Substitute X  x  U and rearrange to the form: JU  c  Wx.
+59
+
+Ch2. State-space MPC
+Cost function
+
+§ Recall that the cost function
+
+Ch2.2 Constrained predictive control
+
+N 1
+
+V ( x, U ) : xTN PxN    xiT Qxi  uiT Rui 
+i 0
+
+can be rewritten (with x : x0 ) as
+1 T
+V  x, U   U GU  U T Fx  xT  Q  T   x
+2
+
+for some matrices F , G and  defined previously.
+§ Remember that G  0 if P   0, Q   0 and R  0.
+60
+
+Ch2. State-space MPC
+
+§
+
+Quadratic problems (QP)
+
+Definition (quadratic problem - QP):
+
+Ch2.2 Constrained predictive control
+
+Given the matrices Q and A and the vectors c and b, the optimization problem
+
+1 T
+min  Q  cT 
+
+2
+subject to A  b
+
+is called a quadratic problem.
+§
+
+Proposition If Q  0 in the above quadratic problem, then:
+1. The optimization problem is strictly convex.
+2. A global minimum can be always found.
+3. The global minimum is unique.
+61
+
+Ch2. State-space MPC
+Solution of quadratic problems
+
+Ch2.2 Constrained predictive control
+
+62
+
+Ch2. State-space MPC
+Writing problems as QP
+
+Ch2.2 Constrained predictive control
+
+§
+
+Many problems can be recasted as quadratic problems
+
+§
+
+Example: Nonlinear constraints.
+1 T
+
+1 T
+T
+
+T
+min
+
+Q
+
+
+c
+
+min
+
+Q
+
+
+c
+
+  2
+ 
+
+2
+
+subject to max eT  , f T    b
+subject to eT   b, f T   b
+
+
+
+§
+
+Example: Nonlinear cost function.
+min cT 
+ 
+subject to A  b
+
+
+min
+   ,
+subject to
+
+A  b
+cT     0
+
+ cT     0
+63
+
+Ch2. State-space MPC
+Constrained optimal control as QP
+
+Ch2.2 Constrained predictive control
+
+§
+
+The constrained optimal control problem is
+1 T
+min U GU  U T Fx
+U 2
+subject to JU  c  Wx
+
+§
+
+This is a quadratic problem in its standard form.
+
+ U
+A J
+§
+
+QG
+c  Fx
+b  ( c  Wx)
+
+The optimal solution is:
+1. A global minimum (when G   0 ).
+2. Unique (when G  0 ).
+64
+
+Ch2. State-space MPC
+Solution using QP
+
+§
+
+Ch2.2 Constrained predictive control
+
+Some QP parameters are dependent on the current state x
+•
+
+Without constraints, U *  x  is a linear function of x.
+
+•
+
+With constraints, U *  x  is a nonlinear function.
+
+§
+
+U *  x  must be calculated by solving an online quadratic problem for every x.
+
+§
+
+In Matlab, the quadratic problem can be solved by using
+U = quadprog  G, F * x, J , c  W * x 
+65
+
+Ch2. State-space MPC
+MPC implementation
+
+Ch2.2 Constrained predictive control
+
+§ The MPC law is the first part of the optimal input sequence
+K MPC : u0*  x    I m
+
+§
+
+0  0U *  x 
+
+*
+U
+Since  x  is no longer linear, K MPC :  n   m is a
+
+nonlinear control law.
+
+§ The dynamics of the closed loop system are nonlinear
+x  k  1  Ax  k   BK MPC  x 
+66
+
+Ch2. State-space MPC
+
+§
+
+Solutions complexity
+
+Example: Duble integrator
+
+ 1 1
+ 0
+x  k  1  
+ x  k     u k 
+ 0 1
+1
+
+§
+
+Ch2.2 Constrained predictive control
+
+Solution: Controller with 57 regions.
+Each region i has
+u0*  x   vi  K i x
+
+Constraints:
+u  1, x   12
+
+Prediction horizon=12.
+Quadratic cost function:
+1 0
+Q
+ , R  1, P  1
+0 1
+67
+
+Outline
+
+68
+
+Outline
+
+69
+
+Ch3. Robustness analysis
+
+Ch3.1 Reference tracking
+
+§ So far, only the problem of regulating the states and inputs around the
+origin was considered.
+
+§ In practice, some nonzero, time-varying setpoint or reference signal has
+to be followed.
+•
+
+Aircraft landing by autopilot.
+
+•
+
+Robot arm with pre-specified trajectory.
+
+•
+
+Radar tracking problems.
+
+§ In what follows, the tracking of piecewise constant reference signals will
+be considered.
+70
+
+Ch3. Robustness analysis
+Discrete-time linear systems
+
+§ A linear discrete time state-space system
+
+Ch3.1 Reference tracking
+
+x  kT  T   Ax  kT   Bu  kT 
+y  kT   Cx  kT   Du  kT 
+z  kT   Hx  kT 
+
+§
+
+n
+
+x   → state vector
+m
+
+§ u   → input vector (manipulated variables))
+§
+
+y   p → output vector (measured variables)
+
+§
+
+z   q → controlled variables
+71
+
+Ch3. Robustness analysis
+General problem
+
+Ch3.1 Reference tracking
+
+§
+
+Control the system so that z  k   r  k  as k   if the reference signal
+tends to a constant value (assume future values of r are known)
+
+§
+
+At each time, given the current reference value r  k 
+§
+
+Target Calculator computes target input u  k  and target state x  k 
+
+§
+
+Regulator controls the system around the target  x  k  , u  k  
+72
+
+Ch3. Robustness analysis
+General problem
+
+Ch3.1 Reference tracking
+
+Given a linear state feedback control gain K (either from unconstrained MPC or LQR) with
+  A  BK   1 implement the control law:
+§
+
+u  k   u  k   K  xˆ  k | k   x  k  
+
+§
+
+Closed loop system is stable if u  k  and x  k  are constant
+
+§
+
+Want to design the target calculator such that z  k   r  k  as k  
+73
+
+Ch3. Robustness analysis
+Choice of controlled variables
+
+Ch3.1 Reference tracking
+
+§ All of the outputs are not always controlled variables
+(i.e., H  C so that z  k   y  k  ).
+
+§ It is generally not possible to control all of the outputs or states to an
+arbitrary setpoint
+ü Example: it is not possible to maintain a car in a fixed position, while
+also maintaining a nonzero velocity.
+§ Generally, the controlled variables z  k  are a linear combination of the
+states x  k  or outputs y  k 
+§ Problem: Which choices of H are allowed ?
+74
+
+Ch3. Robustness analysis
+Target equilibrium pairs
+
+Ch3.1 Reference tracking
+
+o Definition (Target equilibrium pair): Given a reference input r for a linear
+discrete time system, the pair x  k  , u  k  is called an (offset free)
+target equilibrium pair if
+x  Ax  Bu
+Hx  r
+
+§
+
+§
+
+Rearranging the above gives
+  I  A  B   x   0 
+
+    
+0   u   r 
+ H
+Depending on the values of H and r, the target equilibrium pair may exist or may
+not exist.
+75
+
+Ch3. Robustness analysis
+Target equilibrium pairs existence
+
+Ch3.1 Reference tracking
+
+o Proposition: A sufficient condition for guaranteeing the existence of a target
+equilibrium pair for any reference r is that
+  I  A  B 
+
+
+0 
+ H
+is full row rank.
+§
+
+The above condition implies that:
+•
+
+H has to be full row rank
+
+•
+
+Number of inputs >= number of controlled variables m  q
+
+76
+
+Ch3. Robustness analysis
+Target equilibrium pairs computation – without constraints
+
+§
+
+Ch3.1 Reference tracking
+
+At each time instant, the target calculator solves the following
+set of linear inequalities
+
+  I  A  B   x   0 
+
+    
+0   u   r 
+ H
+ü Note that if a solution exists, it may not be unique.
+
+§
+
+If  x  k  , u  k   are calculated as above, then it is possible
+to show that z  k   r  k  as k   if:
+•
+
+The sequence r   converges to a constant value
+
+•
+
+The controller is u  k   u  k   K  xˆ  k | k   x  k  
+
+•
+
+The matrix A  BK and the observer are stable
+
+77
+
+Ch3. Robustness analysis
+General problem
+
+§
+§
+o
+
+Ch3.2 Disturbance rejection
+
+Future values of r   and d   are assumed unknown
+
+The observer estimates the current state xˆ  k | k  and disturbance dˆ  k | k 
+Problem: Control the system so that z  k   r  k  as k  
+reference signal and disturbance tend to constant values
+
+78
+
+Ch3. Robustness analysis
+Constant disturbance model
+
+§
+
+Ch3.2 Disturbance rejection
+
+Consider a linear model with a constant disturbance acting on the
+states and outputs
+
+x  k  1  Ax  k   Bu  k   Bd d  k 
+
+d  k  1  d  k 
+
+y  k   Cx  k   Cd d  k 
+
+z  k   Hx  k   H d d  k 
+
+§
+§
+
+l
+d
+k
+
+
+Disturbance inputs  
+, with
+Bd   nl , Cd   nl , H d   nl
+
+Estimate d  k  by forming an augmented system for the states x  k 
+and disturbances d  k 
+79
+
+Ch3. Robustness analysis
+Extended model with disturbances
+
+Ch3.2 Disturbance rejection
+
+§ Augment the state of the system with the disturbance
+ x  k  1   A Bd   x  k    B 
+
+
+
+   u  k 
+
+ d  k  1   0 I   d  k    0 
+ xk  
+y  k    C Cd  
+
+ d k 
+z k    H
+
+§
+
+ xk  
+Hd  
+
+ d k 
+
+An observer will be used to provide state xˆ  k | k  and disturbance estimates dˆ  k | k 
+80
+
+Ch3. Robustness analysis
+Estimating states and disturbances
+
+§
+
+Ch3.2 Disturbance rejection
+
+The augmented system is not guaranteed to be detectable for every Bd and Cd
+
+o Proposition (Detectability): The augmented system is detectable if
+and only if  C , A is detectable and the matrix
+  I  A  B 
+
+
+0 
+ H
+
+is full column rank.
+§
+
+The above implies that:
+•
+
+The number of disturbances has to be smaller or equal than the
+number of outputs (for detectability)
+81
+
+Ch3. Robustness analysis
+
+§
+
+Target equilibrium pairs computation – with constraints Ch3.2 Disturbance rejection
+
+At each time instant, target calculator solves the following set of linear
+equalities
+x  Ax  Bu  Bd dˆ
+r  Hx  H dˆ
+
+or, in matrix form
+
+§
+
+
+
+d
+
+  I  A  B   x   Bd dˆ 
+
+
+    
+0   u   r  H d dˆ 
+ H
+As in the undisturbed case, this is solvable given an appropriate rank condition.
+
+82
+
+Ch3. Robustness analysis
+
+§
+
+Let the following conditions hold:
+
+Results
+
+•
+
+The sequence r   and d   tend to constant values.
+
+•
+
+The rank conditions are satisfied.
+
+•
+
+The state/disturbance observer is stable.
+
+•
+
+The control input is given by
+
+Ch3.2 Disturbance rejection
+
+u  k   u  k   K  xˆ  k | k   x  k  
+
+where  x  k  , u  k   are chosen as on previous slide.
+
+§
+
+•
+
+The matrix K is such that  A  BK  is stable.
+
+•
+
+Number of disturbances = number of outputs.
+
+If all of the above hold, then z  k   r  k  as k  
+83
+
+Ch3. Robustness analysis
+
+§
+
+Target equilibrium pairs computation – with constraints Ch3.2 Disturbance rejection
+
+Suppose there are constraints on the states and inputs
+ulow  ui  uhigh , i  0,1,..., N  1
+ylow  yi  yhigh , i  1,..., N
+
+§
+
+As before, assume that:
+•
+
+The rank conditions are satisfied.
+
+•
+
+The state/disturbance observer is stable.
+
+•
+§
+
+Number of disturbances = number of outputs.
+Aditional condition: r  k  and dˆ  k | k  are such that target equilibrium pairs
+satisfying the above constraint always exist.
+84
+
+Ch3. Robustness analysis
+Target equilibrium pairs computation – with constraints
+
+Ch3.2 Disturbance rejection
+
+§
+
+At each time instant, the target calculator is given the current reference r
+and the current disturbance estimate d̂
+
+§
+
+The target calculator computes the target equilibrium pair  x , u 
+by solving the following quadratic program:
+1
+T
+min  u  u   u  u 
+x ,u 2
+subject to:
+ulow  u  uhigh
+  I  A  B   x   Bd dˆ 
+
+
+    
+0   u   r  H d dˆ 
+ylow  Cx  Cd dˆ  yhigh
+ H
+
+§
+
+The ideal steady state for the inputs is u .
+85
+
+Ch3. Robustness analysis
+Predictive control with disturbance rejection
+
+§
+
+Ch3.2 Disturbance rejection
+
+Problem: Given x , u , xˆ and dˆ compute an optimal finite horizon sequence
+of inputs u0 , u1 ,..., uN 1 that minimizes
+N 1
+
+T
+T
+
+xi  x  Q  xi  x    ui  u  R  ui  u   
+
+
+
+
+i 0
+
+  xN  x  P  xN  x 
+T
+
+subject to
+
+x0  xˆ
+
+xi 1  Axi  Bui  Bd dˆ , i  0,1,..., N 1
+ulow  u  uhigh ,
+
+§
+
+i  0,1,..., N  1
+
+ylow  Cx  Cd dˆ  yhigh , i  0,1,..., N
+Can be written as a quadratic program.
+86
+
+Ch3. Robustness analysis
+Predictive control with disturbance rejection
+
+§
+
+Ch3.2 Disturbance rejection
+
+At each time instant k:
+• Observer takes measurement y  k  and computes extimates xˆ  k | k  and dˆ  k | k 
+• Target calculator computes x  k  and u  k 
+• Regulator computes an input by solving the finite horizon problem as a quadratic
+problem and by implementing the first input sequence u  k   u0*  x  k  
+• If quadratic problems are always feasible and the system is stable, then
+
+z  k   r  k  as k  
+87
+
+Outline
+
+88
+
+Outline
+
+89
+
+Ch4. Stability analysis
+Optimal control with finite horizon with constraints
+
+§
+
+Ch4.1 Introduction
+
+Problem: Given the initial state x = x(k), compute a finite horizon
+input sequence
+
+u0 , u1 ,..., uN 1
+that minimizes the finite horizon cost function
+N 1
+
+where
+
+V  x, U  : xTN PxN    xiT Qxi  uiT Rui 
+i 0
+
+x0  x
+xi 1  Axi  Bui , i  0,1,..., N  1
+
+§
+
+Assume that Q, R and P are positive definite.
+90
+
+Ch4. Stability analysis
+Notations
+
+§ The value function is defined as V *  x   min V ( x,U )
+§ The optimal input sequence is defined as
+
+Ch4.1 Introduction
+
+U
+
+U *  x  : arg min V ( x, U ) : u0*  x  , u1*  x  ,..., u *N 1  x 
+U
+
+§
+
+Define the predicted state trajectory x0*  x  , x1*  x  ,..., x*N  x 
+
+where:
+
+x0*  x   x
+xi*1  x   Axi*  x   Bui*  x  , i  0,..., N  1
+
+§
+
+The first part of U *  x  defines a MPC law K MPC  x   u 0*  x 
+91
+
+Ch4. Stability analysis
+…for discrete-time systems
+
+§ Consider a discrete time system x  k  1  f  x  k  
+
+Ch4.2 Lyapunov functions
+
+with f :  n   n continuous and f  0   0.
+o Definition (Lyapunov function): A continuous function
+
+V : S  R defined on a region S   n containing the origin in its interior
+
+is called a Lyapunov function if
+
+1. V  0   0
+2. V  x   0, x  S , with x  0
+3. V  f  x    V  x   0, x  S
+92
+
+Ch4. Stability analysis
+…for discrete-time systems
+
+Ch4.2 Lyapunov functions
+
+o Proposition (Asymptotic stability): If there exists a Lyapunov function
+V  f  x    V  x   0, x  S , with x  0
+
+and
+
+V  x    as x  
+
+then the origin is an asymptotically stable equilibrium point for
+x  k  1  f  x  k  
+
+with region of attraction S.
+
+93
+
+Ch4. Stability analysis
+Lyapunov stability for discrete-time linear systems Ch4.2 Lyapunov functions
+
+§ Consider the linear DT system
+
+x  k  1  Ax  k 
+
+and the candidate Lyapunov function
+V  x   x Px
+T
+
+• V 0  0
+
+• if P  0,V  x   0 and V  x    as x  
+
+• V  Ax   V  x    Ax  P  Ax   xT Px  xT  AT PA  P  x
+T
+
+94
+
+Ch4. Stability analysis
+Lyapunov stability for discrete-time linear systems
+
+Ch4.2 Lyapunov functions
+
+§ Problem: To ensure asymptotic stability of the system
+x  k  1  Ax  k 
+chose P  0 such that AT PA  P  0
+
+§ Choosing P to satisfy the above is possible if, for some Z  0 ,
+the discrete Lyapunov equation
+AT PA  P   Z
+has a positive definite solution P  0
+§ System is stable if and only if P  0 can be found for any Z  0
+
+95
+
+Ch4. Stability analysis
+Control Lyapunov functions
+
+§
+
+Consider a discrete time system x  k  1  f  x  k  , u  k  
+
+Ch4.2 Lyapunov functions
+
+with f :  n   m   n continuous and f  0, 0   0
+o Definition (Control Lyapunov function): A continuous function V : S  R
+defined on a region S   n containing the origin in its interior is called a
+Control Lyapunov function if
+1. V  0   0
+2. V  x   0, x  S , if x  0
+3. There exists a continuous control law u  K  x  such that
+
+
+
+
+
+V f  x, K  x    V  x   0, x  S
+96
+
+Ch4. Stability analysis
+Control Lyapunov functions
+
+Ch4.2 Lyapunov functions
+
+o Proposition (Asymptotic Stability): If there exists a
+Control Lyapunov function and a continuous control law u  K  x 
+such that
+
+V  f  x    V  x   0, x  S , cu x  0
+
+and
+
+V  x    as x  
+
+then the origin is an asymptotically stable equilibrium point for
+
+x  k  1  f  x  k  , K  x  
+
+with region of attraction S.
+97
+
+Ch4. Stability analysis
+Lyapunov stability for discrete-time linear systems
+
+§
+
+Consider the DT linear system
+
+Ch4.2 Lyapunov functions
+
+x  k  1  Ax  k   Bu  k  ,
+and the candidate Control Lyapunov function
+
+V  x   xT Px
+
+and control law u  K  x 
+• V 0  0
+• if P  0,V  x   0 si V  x    as x  
+
+T
+V
+A
+
+BK
+x
+
+V
+x
+
+A
+
+BK
+x
+P
+A
+
+BK
+x
+
+x
+•
+    
+  
+  Px
+
+T
+
+x
+
+T
+
+ A  BK  P  A  BK   P x
+T
+
+98
+
+Ch4. Stability analysis
+Lyapunov stability for discrete-time linear systems
+
+§
+
+Ch4.2 Lyapunov functions
+
+Problem: To ensure asymptotic stability for the system
+
+x  k  1  Ax  k   Bu  k 
+
+choose P  0 such that  A  BK  P  A  BK   P  0
+T
+
+§
+
+Choosing P to satisfy the above is possible if, for some Z  0
+the discrete Lyapunov equation
+
+ A  BK  P  A  BK   P   Z
+T
+
+has a positive definite solution P  0
+§
+
+ A  BK  is stable if and only if P  0 can be found for any Z  0
+99
+
+Ch4. Stability analysis
+
+§
+
+Ch4.3 MPC stability
+
+Theorem (MPC stability): The origin is an asympotically stable
+equlibrium point of the closed loop system
+
+x  k  1  Ax  k   Bu  x  k  
+*
+0
+
+if the following conditions are satisfied:
+1) Q and R are positive definite.
+2) The terminal cost P is chosen such that P  0 and
+
+ A  BK  P  A  BK   P   Q  K RK
+T
+
+T
+
+where K is any matrix with
+
+  A  BK   1.
+100
+
+Ch4. Stability analysis
+Proof
+
+§
+
+Ch4.3 MPC stability
+
+For the closed loop MPC system
+
+x  k  1  Ax  k   Bu  x  k  
+*
+0
+
+the value function V *   will be used as a Lyapunov function.
+§
+
+Since Q and R are positive definite, it follows that:
+
+1)
+
+V * 0  0
+
+2) V *  x   xT Px  0, x  0
+3) V *  x    as x  
+§
+
+
+
+
+
+
+
+
+
+Need to ensure in addition that V * x  k  1  V * x  k   0, x  0
+101
+
+Ch4. Stability analysis
+Proof
+
+Ch4.3 MPC stability
+
+§
+
+Consider the optimal input sequence
+
+§
+
+At the next time, consider a shifted input sequence U  x 
+
+U *  x   u0*  x  , u1*  x  ,..., uN* 1  x 
+
+U  x   u  x  , u  x  , ..., u
+*
+
+*
+0
+
+*
+1
+
+*
+N 2
+
+ x  , u  x 
+*
+N 1
+
+applied
+*
+*
+*
+*
+
+U  x   u1  x  , u2  x  , ..., uN 1  x  , KxN  x 
+
+where K is such that   A  BK   1.
+
+new tail
+102
+
+Ch4. Stability analysis
+Proof
+
+§
+
+Define the stage cost as l  x, u  : x Qx  u Ru.
+
+§
+
+Define the terminal cost as V f  x  : xT Px.
+
+§
+
+T
+
+Ch4.3 MPC stability
+
+T
+
+Recall x  k  1  Ax  k   Bu0*  x  k   .
+
+Ø Find the cost associated with the shifted sequence
+
+
+
+
+
+U  x  k   : V x  k  1 ,U  x k   
+ V *  x k 
+
+old optimal cost
+
+ l  x  k  , u 0*  k  
+
+old first stage cost
+
+ V f xN*  x  k  
+
+old terminal cost
+
+
+
+
+
+
+
+
+
+ l x*N  x  k   , Kx*N  x k   new ( N -1) th stage cost
+Vf
+
+*
+A
+
+BK
+x
+
+
+
+N  x k   
+
+new terminal cost
+103
+
+Ch4. Stability analysis
+Proof
+
+§
+
+Problem: Find conditions that the last three terms are
+negative:
+
+
+
+ 
+
+
+
+V f xN*  x  k    l xN*  x k   , KxN*  x k    V f
+
+§
+
+Ch4.3 MPC stability
+
+ A  BK x x k   <0
+*
+N
+
+Chose the terminal cost V f   to be a control Lyapunov
+function with the terminal control law u  Kx
+V f  Ax  BKx  -V f  x   l  x , Kx   0, x  0
+
+§
+
+Remember that the stage cost l  x, u  : xT Qx  uT Ru  0
+for all  x, u   0 when Q and R are positive definite
+104
+
+Ch4. Stability analysis
+Proof
+
+§
+
+For quadratic cost functions, it can be ensured that:
+
+Ch4.3 MPC stability
+
+V f  Ax  BKx  -V f  x   l  x, Kx  0, x  0
+by requiring that
+
+ A  BK  P  A  BK   P   Q  K RK
+T
+
+§
+
+T
+
+Can choose P  0 if and only if   A  BK   1
+
+ü Define Z : Q  K T RK and solve the inequation
+ü Note that Q  0 and R  0  Z  0
+105
+
+Ch4. Stability analysis
+Proof
+
+§
+
+Conditions were established to ensure that:
+
+
+
+Ch4.3 MPC stability
+
+
+
+V x  k  1 ,U  x  k    V *  x  k    l  x k  , u *0 k   , x  0
+
+§
+
+Since the stage cost l  x, u   0 , then
+
+§
+
+V x  k  1 ,U  x  k    V *  x  k   , x  0
+Therefore
+
+§
+
+
+
+
+
+V *  x  k  1   V *  x  k   , x  0
+This proves that the value function V *   is a control Lyapunov function with
+the MPC control law u  k   u *  x  k  
+106
+
+Ch4. Stability analysis
+Optimal control with finite horizon with constraints
+
+§
+
+Ch4.4 MPC feasibility
+
+Problem: Given the initial state x = x(k), compute a finite horizon input
+sequence that minimizes the finite horizon cost function
+N 1
+
+xTN PxN    xiT Qxi  uiT Rui 
+
+where
+
+i 0
+
+x0  x
+xi 1  Axi  Bui , i  0,1,..., N  1
+
+subject to
+
+Mxi  Eui  b, i  0,1,..., N  1
+107
+
+Ch4. Stability analysis
+Invariant sets for discrete-time systems
+
+§
+
+Ch4.4 MPC feasibility
+
+Definition (Invariant set): The set S   n is called an invariant set for
+the system
+
+x  k  1  f  x  k  
+
+if x  0   S  f  x  k    S , k  0.
+§
+
+§
+
+Definition (Constraint admissible set): Given a control law u  K  x  ,
+n
+S
+
+
+, and a set of constraints Z   n   m , the set S is
+a set of states
+constraint admissible if
+
+ x, K  x    Z , x  S
+
+
+
+
+
+For the previously defined problem Z :  x, u  : Mx  Eu  b
+
+108
+
+Ch4. Stability analysis
+Invariant terminal constraints
+
+§
+
+Ch4.4 MPC feasibility
+
+Given K such that   A  BK   1, a matrix M N and a vector bN
+can be chosen such that
+
+S :  x   n : M N x  bN 
+
+is invariant for the closed loop system
+
+x  k  1   A  BK  x  k 
+and constraint admissible for the control law u  Kx and constraint set Z.
+§
+
+For every x  S , it is required that: M N  A  BK  x  bN
+
+ M  EK  x  b
+
+(invariant)
+(constraint admissible)
+
+109
+
+Ch4. Stability analysis
+Optimal control with finite horizon with constraints
+
+§
+
+Problem: Given the initial state x = x(k), compute a finite
+horizon input sequence
+
+Ch4.4 MPC feasibility
+
+u0 , u1 ,..., uN 1
+that minimizes the finite horizon cost function
+N 1
+
+where
+
+V  x, U  : xTN PxN    xiT Qxi  uiT Rui 
+i 0
+
+x0  x,
+xi 1  Axi  Bui ,
+M i xi  Ei ui  bi ,
+M N xN  bN .
+
+i  0,1,..., N  1
+i  0,1,..., N  1
+(invariant and constraint admissible)
+110
+
+Ch4. Stability analysis
+
+§
+
+Proof
+
+Recall the shifted input sequence U  x  .
+
+U  x   u  x  , u  x  , ..., u
+*
+
+*
+0
+
+*
+1
+
+*
+N 2
+
+Ch4.4 MPC feasibility
+
+ x  , u  x 
+*
+N 1
+
+applied
+*
+*
+*
+*
+
+U  x   u1  x  , u2  x  , ..., uN 1  x  , KxN  x 
+
+new tail
+
+§
+
+If U *  x  is feasible at time k, then the shifted sequence U  x 
+is feasible at time k+1 if u  k   u0*  x  is implemented.
+
+§
+
+Note that:
+
+*
+*
+
+M
+x
+x
+
+EKx
+
+
+ N N
+N  x  b
+*
+M N xN  bN  
+*
+M
+A
+
+BK
+x
+
+
+ N
+N  x   bN
+111
+
+Ch4. Stability analysis
+
+§
+
+Theorem (MPC feasibility) Consider the system
+
+Ch4.4 MPC feasibility
+
+x  k  1  Ax  k   Bu  k 
+with state and input constraints Mx  Eu  b.
+§
+
+If the terminal constraint M N x  EN u  bN is chosen to be a constraint
+admissible invariant set for the closed loop system
+
+x  k  1   A  BK  x  k 
+
+for some K and the constrained finite horizon control problem is
+feasible at time k=0, then it is feasible for all
+k  1 if the control input is given by the MPC law
+
+u  k   u  x  k .
+*
+0
+
+112
+
+Ch4. Stability analysis
+
+§
+
+In order to guarantee infinite horizon constraint satisfaction and
+stability:
+•
+
+Chose Q and R positive definite.
+
+•
+
+Compute a stabilizing terminal control law u  Kx.
+
+Ch4.5 Summary
+
+Ø Stability
+•
+
+Compute a positive definite P such that the terminal cost V f  xT Px is a
+Control Lyapunov function with u  Kx.
+
+Ø Feasibility
+•
+
+Compute a M N and bN such that the terminal constraint M N x  EN u  bN
+is constraint admissible and invariant for the closed loop system
+x  k  1   A  BK  x  k  .
+113
+
+

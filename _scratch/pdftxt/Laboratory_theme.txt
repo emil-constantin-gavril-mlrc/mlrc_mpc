@@ -1,0 +1,376 @@
+Gheorghe Asachi Technical University of Iasi
+
+Faculty of Automatic Control and Computer Engineering
+
+”Modelling and Predictive Control”
+Laboratory works
+Master Study Programme: Machine Learning, Robotics and Control
+Year of Study: II
+
+Assoc. prof. dr. eng. Anca MAXIM
+Email: anca.maxim@academic.tuiasi.ro
+
+”Modelling and Predictive Control” – Laboratory Works
+
+Theme: Designing of control structures with predictive controllers
+Considering the model of a DC motor,
+design two control structures with predictive controllers
+starting from the input-output model of the process
+and the state-space model of the process, respectively.
+
+2
+
+”Modelling and Predictive Control” – Laboratory Works
+
+Theme: Designing of control structures with predictive controllers
+The loop equation for the electrical circuit of the DC motor and the mechanical torque
+balance based on Newton’s law are given by
+L
+• e=
+a
+
+dia
++ Ria + Kbω
+dt
+
+•J
+
+dω
+Kia
++ Bω + T=
+l
+dt
+
+To avoid unnecessary complications, the load torque will be considered 0.
+The armature voltage (control input) is restricted by lower and upper bounds
+eamin ≤ u (t ) ≤ eamax
+
+Also, the armature current and the rotor angular velocity are bounded
+iamin ≤ x1 (t ) ≤ iamax
+
+ω min ≤ x2 (t ) ≤ ω max
+
+In the designing phase, consider the armature current and the rotor angular velocity
+(controlled output) as state variables
+x =i
+x =ω
+1
+
+a
+
+2
+
+3
+
+”Modelling and Predictive Control” – Laboratory Works
+
+Theme: Designing of control structures with predictive controllers
+The values of the parameters that
+should be used in the simulations
+are given in Table 1.
+
+4
+
+”Modelling and Predictive Control” – Laboratory Works
+
+Theme: Designing of control structures with predictive controllers
+10
+8
+6
+
+0
+
+-200
+
+-400
+
+2
+
+I/O - continuous-time
+SS - continuous-time
+I/O - discrete-time
+SS - discrete-time
+
+200
+
+0
+
+1
+
+2
+
+3
+
+4
+
+5
+Time [s]
+
+6
+
+7
+
+8
+
+9
+
+10
+
+0
+
+Rotor angular velocity [rad/s]
+
+Armature voltage [V]
+
+4
+
+Rotor angular velocity [rad/s]
+
+Modeling validation graphs for Ts = 0.02s
+
+400
+
+-2
+-4
+-6
+-8
+-10
+
+0
+
+1
+
+2
+
+3
+
+4
+
+5
+Time [s]
+
+6
+
+7
+
+8
+
+9
+
+10
+
+300
+
+I/O - continuous-time
+SS - continuous-time
+I/O - discrete-time
+SS - discrete-time
+
+250
+200
+150
+100
+50
+0
+0.1
+
+0.2
+
+0.3
+
+0.4
+
+0.5
+0.6
+Time [s]
+
+0.7
+
+0.8
+
+0.9
+
+1
+
+5
+
+”Modelling and Predictive Control” – Laboratory Works
+
+Theme: Designing of control structures with predictive controllers
+I/O MPC - Diophantine equations validation for Ts = 0.02s
+
+6
+
+”Modelling and Predictive Control” – Laboratory Works
+
+Theme: Designing of control structures with predictive controllers
+I/O-MPC validation graphs for Ts = 0.02s
+4
+
+12
+Reference
+Output
+
+3.5
+10
+Rotor angular velocity [rad/s]
+
+Armature voltage [V]
+
+3
+2.5
+2
+1.5
+1
+0.5
+0
+
+6
+4
+2
+
+-0.5
+-1
+
+8
+
+0
+
+0.2
+
+0.4
+
+Time [s]
+
+0.6
+
+0.8
+
+1
+
+0
+
+0
+
+0.2
+
+0.4
+
+Time [s]
+
+0.6
+
+1
+
+0.8
+
+7
+
+”Modelling and Predictive Control” – Laboratory Works
+
+Theme: Designing of control structures with predictive controllers
+SS-MPC – prediction matrices validation for Ts = 0.02s
+
+8
+
+”Modelling and Predictive Control” – Laboratory Works
+
+Theme: Designing of control structures with predictive controllers
+SS-MPC validation graphs for Ts = 0.02s
+
+12
+
+20
+
+Reference
+Output
+10
+Rotor angular velocity [rad/s]
+
+Armature voltage [V]
+
+15
+
+10
+
+5
+
+0
+
+-5
+
+8
+
+6
+
+4
+
+2
+
+0
+
+0.1
+
+0.2
+
+0.3
+
+0.4
+
+0.6
+0.5
+Time [s]
+
+0.7
+
+0.8
+
+0.9
+
+1
+
+0
+
+0
+
+0.1
+
+0.2
+
+0.3
+
+0.4
+
+0.5
+0.6
+Time [s]
+
+0.7
+
+0.8
+
+0.9
+
+1
+
+9
+
+”Modelling and Predictive Control” – Laboratory Works
+
+Theme: Designing of control structures with predictive controllers
+Stage
+Stage name
+Delivery
+1 Process modelling (input-output and state-space) and model validation Week 2
+2 Predictive controller design for the input-output model
+Week 3
+3 Predictive controller implementation for the input-output model
+Week 5
+4 Predictive controller design for the state-space model
+Week 7
+5 Predictive controller implementation for the state-space model
+Week 11
+
+10
+
+

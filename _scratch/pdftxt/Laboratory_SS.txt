@@ -1,0 +1,889 @@
+Gheorghe Asachi Technical University of Iasi
+
+Faculty of Automatic Control and Computer Engineering
+
+Master Study Programme:
+Year of Study:
+
+Email:
+
+Model predictive control based on state-space models
+
+§
+
+Consider the discrete-time system
+
+x  k  1  Ax  k   Bu  k 
+y  k   Cx  k 
+
+§
+
+Assumptions:
+
+z  k   Hx  k 
+
+•
+
+(A,B) is stabilizable and (C,A) detectable
+
+•
+
+C = I => state feedback
+
+•
+
+H = C => all outputs/states are controlled variables
+
+o
+
+Goal is to regulate the states around the origin
+
+o
+
+No delays, disturbances, model errors, noise
+2
+
+Unconstrained predictive control
+
+Model predictive control based on state-space models
+
+§
+
+Problem: Given an initial state x = x(k), compute a finite
+horizon input sequence
+
+u0 , u1 ,..., uN 1
+that minimizes the finite horizon cost function
+N 1
+
+V  x,  u0 ,..., uN 1    xTN PxN    xiT Qxi  uiT Rui 
+
+where
+
+i 0
+
+x0  x
+xi 1  Axi  Bui , i  0,1,..., N  1
+
+§
+
+V(∙) is a function of the initial state x and the first N inputs ui
+and not the time index k or the predicted states xi
+3
+
+Unconstrained predictive control
+
+Model predictive control based on state-space models
+
+§ Terminology
+•
+
+The vector xi is the prediction of x  k  i  given the current state x  k 
+the inputs u  k  i   ui for all i  0,1,..., N  1
+
+•
+
+N   is the control horizon
+
+•
+
+The matrix P   nn is the terminal weight, with P   0
+
+and
+
+§ The stability and performance of a receding horizon control law based
+on this problem is determined by the parameters Q, R, P and N
+4
+
+Unconstrained predictive control
+
+Model predictive control based on state-space models
+
+§ Define the stack vectors U   Nm and X   Nn as
+ u0 
+ x1 
+
+
+ 
+ u1 
+ x2 
+U :  u2  ,
+X :  x3  ,
+
+
+ 
+  
+  
+u 
+x 
+ N 1 
+ N
+§ Note that ui   m and xi   n , and that x  x0  x  k  is known.
+
+§ Can define stacked output Y   Np and controlled variables Z   Nq
+in a similar way.
+5
+
+Unconstrained predictive control
+
+Model predictive control based on state-space models
+
+§ The cost function is defined as
+N 1
+
+V  x, U   x PxN    x Qxi  u Rui 
+T
+N
+
+i 0
+
+T
+i
+
+T
+i
+
+§ The value function is defined as
+V *  x   min V ( x, U )
+U
+
+§ The optimal input sequence is defined as
+U *  x  : arg min V ( x, U )
+U
+
+: u0*  x  , u1*  x  ,..., u *N 1  x 
+6
+
+Unconstrained predictive control
+
+Model predictive control based on state-space models
+
+§ Compute prediction matrices  and  such that
+X   x  U
+
+§ Rewrite the const function V(∙) in terms of x and U
+§ Compute the gradient U V  x, U 
+
+§ Set U V  x, U   0 and solve for U *  x 
+§ The MPC control law is the first part of the optimal input
+sequence
+u0*  x    I m 0  0  U *  x 
+
+§ When there are no constraints, it is possible to do this analytically.
+7
+
+Unconstrained predictive control
+
+Model predictive control based on state-space models
+
+§ Want to find matrices  and  such that
+X   x  U
+x1  Ax0  Bu0
+x2  Ax1  Bu1
+
+
+8
+
+Unconstrained predictive control
+
+Model predictive control based on state-space models
+
+§ Want to find matrices  and  such that
+X   x  U
+x1  Ax0  Bu0
+x2  Ax1  Bu1
+x1  Ax0  Bu0
+
+
+
+x2  A  Ax0  Bu0   Bu1  A2 x0  ABu0  Bu1
+
+xN  A N x0  A N 1 Bx0    ABu N  2  Bu N 1
+
+9
+
+Unconstrained predictive control
+
+Model predictive control based on state-space models
+
+§ Collect terms to get the matrix form
+0
+ x1   A 
+ B
+   2
+
+B
+ x2    A  x   AB
+      0  
+
+   N
+ N 1
+N 2
+A B A B
+ xN   A 
+
+ 0   u0 
+ u 
+ 0  1 
+    
+
+
+ B   u N 1 
+§ Recalling that x : x0 , the prediction matrices  and  are:
+ A
+ B
+ 2
+
+A
+AB
+
+
+
+ :
+,  :
+  
+ 
+ N
+ N 1
+A 
+A B
+
+0
+B
+
+
+ 0
+
+ 0
+ 
+
+N 2
+A B  B
+
+10
+
+Unconstrained predictive control
+
+Model predictive control based on state-space models
+
+§ Recall that the cost function is
+N 1
+
+V  x,U  : x Px N    xiT Qxi  u iT Ru i 
+T
+N
+
+i 0
+
+T
+
+T
+
+ x1   Q
+  x1   u0   R
+  u0 
+  
+ x   u  
+ u 
+x
+Q
+R
+ 2    1  
+ 1 
+ x0T Qx0   2  
+   
+      
+  
+Q
+R
+  
+ 
+
+  
+
+P   xN   u N 1  
+R   u N 1 
+ xN  
+
+§ Recalling x : x0 , these can be rewritten in matrix form as:
+V  x,U   x T Qx  X T X  U T U
+§ Note that: P   0 and Q   0     0
+R 0 0
+11
+
+Unconstrained predictive control
+
+Model predictive control based on state-space models
+
+§ Recall that
+
+V  x, U   x Qx  X X  U U
+T
+
+T
+
+T
+
+X   x  U
+V  x, U   x Qx   x  U    x  U   U T U
+T
+
+T
+
+ xT Qx  xT T x  U T T U  U T U
+ xT T U  U T T x
+ xT  Q  T   x  U T    T   U  2U T T x
+12
+
+Unconstrained predictive control
+
+Model predictive control based on state-space models
+
+§ Recall that
+
+1 T
+V  x, U   U GU  U T Fx  xT  Q  T   x
+2
+
+where
+
+§
+
+G : 2    T    0,
+
+    0 si   0
+
+F : 2T 
+Important: this is a convex and quadratic form of U.
+•
+
+The unique and global minimum occurs at the point where
+U V  x, U   GU  Fx  0
+
+•
+
+The optimal input sequence is therefore U *  x   G 1 Fx
+13
+
+Unconstrained predictive control
+
+Model predictive control based on state-space models
+
+§ The optimal input sequence is
+*
+1
+U  x   G Fx
+
+§ The MPC control law is defined by the first part of
+U *  x
+
+§ Define
+
+u0*  x    I m
+
+0  0 U *  x 
+
+K MPC    I m
+
+0  0  G 1 F
+
+such that u  K MPC x .
+o
+o
+
+This is a time invariant linear control law
+It approximates the optimal infinite horizon control law
+14
+
+Constrained predictive control
+
+Model predictive control based on state-space models
+
+§
+
+Problem: Given an initial state x = x(k), compute a finite horizon input sequence
+u0 , u1 ,..., uN 1
+that minimizes the finite horizon cost function
+N 1
+
+where
+
+xTN PxN    xiT Qxi  uiT Rui 
+i 0
+
+x0  x
+xi 1  Axi  Bui , i  0,1,..., N  1
+
+while guaranteeing all constraints are satisfied over the prediction horizon
+i  0,1,..., N
+15
+
+Constrained predictive control
+
+Model predictive control based on state-space models
+
+§ Recall that the sequence of predicted states X was solved in terms of the
+stacked inputs U
+0
+ 0   u0 
+ x1   A 
+ B
+   2
+
+
+
+
+x
+u
+A
+AB
+B
+
+0
+2
+ 
+x 
+ 1 
+      0  
+
+    
+   N
+
+ N 1
+
+N 2
+ A B A B  B   u N 1 
+ xN   A 
+or, defining x : x0 ,
+X   x  U .
+§ The matrices  and  are prediction matrices.
+16
+
+Constrained predictive control
+
+Model predictive control based on state-space models
+
+§ Now incorporate a set of linear inequality constraints on the predicted
+states xi and inputs ui
+M i xi  Ei ui  bi , for all i  0,1,..., N  1
+M N xN  bN .
+§ Many constraints take this form:
+•
+
+M i  0  input constraints only
+
+•
+
+Ei  0  state constraints only
+
+•
+
+Can include constraints on outputs or controlled variables.
+
+§ For simplicity, assume that
+Ei  E , M i  M si bi  b, for all i  0,1,..., N  1
+
+17
+
+Constrained predictive control
+
+Model predictive control based on state-space models
+
+§ Suppose that there are the following input and output constraints:
+ulow  ui  uhigh , i  0,1,..., N  1
+ylow  yi  yhigh , i  0,1,..., N
+
+§ Recalling that yi  Cxi , this is equivalent to:
+ ulow 
+ 0 
+ I 
+
+
+
+
+ 
+u
+ 0  x   I  u   high  , i  0,1,..., N  1
+i
+i
+  ylow 
+ C 
+ 0
+
+
+
+
+ 
+C 
+ 0
+ yhigh 
+
+§ Similar expression for terminal constraint (in terms of xN only).
+18
+
+Constrained predictive control
+
+Model predictive control based on state-space models
+
+§ From the previous example, the constraints can be written in the form:
+M i xi  Ei ui  bi , for all i  0,1,..., N  1
+by defining:
+
+and
+
+M N xN  bN .
+ ulow 
+ 0 
+ I 
+
+
+
+
+ 
+uhigh 
+0
+I
+
+ , E :   , b :
+M i : 
+, i  0,1,..., N  1
+i
+i
+  ylow 
+ C 
+ 0
+
+
+
+
+ 
+C 
+ 0
+ yhigh 
+
+  ylow 
+ C 
+M N : 
+ , bN :  y 
+C 
+ high 
+
+19
+
+Constrained predictive control
+
+Model predictive control based on state-space models
+
+§ Taking all of the constraints together:
+
+0 
+ 0  0 
+ b0 
+ M0 
+ E0 
+ u0   
+
+  x1  
+
+
+
+ 
+  b1 
+ 0  x   M1  0        
+ 
+0
+
+
+
+
+        0  EN 1  
+  
+  
+
+xN  
+ 
+
+ x 
+  u N 1   
+0  MN 
+0 
+0 
+0    bN 
+
+
+
+
+ U
+ X
+
+
+
+
+
+
+c
+
+§ By appropriately defining , ,  and c  x : x0  yields:
+
+x  X   U  c.
+§ Next, X will be eliminated by using the prediction matrices.
+20
+
+Constrained predictive control
+
+Model predictive control based on state-space models
+
+§ Substitute X  x  U in
+
+x  X   U  c
+and collect terms. The constraints can be rewritten as:
+where J :   
+
+JU  c  Wx
+
+and W :   
+§ The constraints are now in terms of the input sequence U and the
+initial state x  x0  x  k  .
+21
+
+Constrained predictive control
+
+Model predictive control based on state-space models
+
+§ In summary, the basic procedure is:
+
+Ø Define linear inequalities in ui , xi , yi and zi
+Ø Write the constraints in the form:
+
+M i xi  Ei ui  bi , for all i  0,1,..., N  1
+M N xN  bN .
+Ø Stack the constraints to get them in the form:
+
+x  X   U  c.
+Ø Substitute X  x  U and rearrange to the form: JU  c  Wx.
+22
+
+Constrained predictive control
+
+Model predictive control based on state-space models
+
+§ Recall that the cost function
+N 1
+
+V ( x, U ) : xTN PxN    xiT Qxi  uiT Rui 
+i 0
+
+can be rewritten (with x : x0 ) as
+1 T
+V  x, U   U GU  U T Fx  xT  Q  T   x
+2
+
+for some matrices F , G and  defined previously.
+§ Remember that G  0 if P   0, Q   0 and R  0.
+23
+
+Constrained predictive control
+
+§
+
+Model predictive control based on state-space models
+
+Definition (quadratic problem - QP):
+
+Given the matrices Q and A and the vectors c and b, the optimization problem
+
+1 T
+T
+min  Q  c 
+
+2
+subject to A  b
+is called a quadratic problem.
+§
+
+Propozition If Q  0 in the above quadratic problem, then:
+1. The optimization problem is strictly convex.
+2. A global minimum can be always found.
+3. The global minimum is unique.
+
+24
+
+Constrained predictive control
+
+Model predictive control based on state-space models
+
+§
+
+Many problems can be recasted as quadratic problems
+
+§
+
+Example: Nonlinear constraints.
+1 T
+
+1 T
+T
+
+T
+min
+
+Q
+
+
+c
+
+min
+
+Q
+
+
+c
+
+  2
+ 
+
+2
+
+subject to max eT  , f T    b
+subject to eT   b, f T   b
+
+
+
+§
+
+Example: Nonlinear cost function.
+min c 
+ 
+subject to A  b
+T
+
+ min 
+   ,
+subject to
+
+A  b
+cT     0
+
+ cT     0
+25
+
+Constrained predictive control
+
+§
+
+Model predictive control based on state-space models
+
+The constrained optimal control problem is
+
+1
+min U T GU  U T Fx
+U 2
+subject to JU  c  Wx
+§
+
+This is a quadratic problem in its standard form.
+
+1 T
+min  Q  cT
+ 2
+subject to A  b
+§
+
+ U
+with the substitutions
+A J
+
+QG
+c  Fx
+b  ( c  Wx)
+
+The optimal solution is:
+1. A global minimum (when G   0).
+2. Unique (when G  0).
+
+26
+
+Constrained predictive control
+
+Model predictive control based on state-space models
+
+§
+
+Some QP parameters are dependent on the current state x
+•
+
+Without constraints, U *  x  is a linear function of x.
+
+•
+
+With constraints, U *  x  is a nonlinear function.
+
+§
+
+U *  x  must be calculated by solving an online quadratic problem for every x.
+
+§
+
+In Matlab, the quadratic problem can be solved by using
+U = quadprog  G, ( F * x), J , (c  W * x) 
+27
+
+Constrained predictive control
+
+Model predictive control based on state-space models
+
+§ The MPC law is the first part of the optimal input sequence
+K MPC : u  x    I m
+*
+0
+
+§
+
+0  0U  x 
+*
+
+*
+U
+ x  is no longer linear, K MPC :  n   m is a nonlinear control
+Since
+
+law.
+
+§ The dynamics of the closed loop system are nonlinear
+x  k  1  Ax  k   BK MPC  x 
+
+28
+
+Constrained predictive control
+
+§
+
+Model predictive control based on state-space models
+
+Example: Duble integrator
+
+ 1 1
+ 0
+x  k  1  
+ x  k     u k 
+ 0 1
+1
+
+§
+
+Solution: Controller with 57 regions. Each
+region i has u0*  x   vi  K i x
+
+Constraints:
+u  1, x   12
+
+Prediction horizon=12.
+Quadratic cost function:
+1 0
+Q
+ , R  1, P  1
+0 1
+
+29
+
+
