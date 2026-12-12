@@ -18,7 +18,7 @@ lab.cfgIO     = './laboratory/laboratory_io.json';   % hp, lambda read from JSON
 % PROJECT
 proj.Ts        = 0.01;
 proj.sim_T     = 30;
-proj.horizonSS = 10;                            % SS-MPC prediction horizon
+proj.horizonSS = 100;                            % SS-MPC prediction horizon
 proj.x0_ref0   = [0; 10; 0];
 proj.x0_refSet = [0; 10; 0];
 proj.cfgSS     = './project/project_ss.json';
