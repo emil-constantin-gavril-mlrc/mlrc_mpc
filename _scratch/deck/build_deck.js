@@ -75,9 +75,20 @@ const segs = (r) => arr(r.seg);
 const ts = (r, i = 0) => (segs(r)[i].ts === null ? "> 15" : f(segs(r)[i].ts, 2));
 
 let curSection = "";
+// SPEECH=full → ~26 min script (speech.js); default → 10–12 min script (speech_short.js)
+const SPEECH = require(typeof SPEECH_FILE !== "undefined" ? SPEECH_FILE : process.env.SPEECH === "full" ? "./speech.js" : "./speech_short.js");
+SPEECH.slides.forEach((x) => { if (!x.sec) x.sec = Math.round(x.text.trim().split(/\s+/).length / 130 * 60 + 3); });
+let slideNo = 0;
 function slide(master, section) {
   if (section && section !== curSection) { pres.addSection({ title: section }); curSection = section; }
-  return pres.addSlide({ masterName: master, sectionTitle: curSection });
+  const sl = pres.addSlide({ masterName: master, sectionTitle: curSection });
+  const sp = SPEECH.slides[slideNo++];
+  const orig = sl.addNotes.bind(sl);
+  // speaker notes = the spoken script (speaker + timing first); the original analytic note follows as background
+  sl.addNotes = (bg) => orig(sp
+    ? `SPEAKER: ${sp.who}   ·   ~${sp.sec} s\n\n${sp.text.trim()}${bg ? `\n\n— Background —\n${bg}` : ""}`
+    : bg);
+  return sl;
 }
 function title(s, t) { s.addText(autoRuns(t) || t, { placeholder: "title" }); }
 
@@ -856,7 +867,7 @@ section(4, "Project results – vehicle drivetrain", "Ts = 0.01 s · 30 s simula
     let x = await zip.file(k).async("string");
     x = x.replace(/<c:ser>[\s\S]*?<\/c:ser>/g, (ser) => {
       const nm = (ser.match(/<c:v>([^<]*)<\/c:v>/) || [])[1] || "";
-      if (/Reference|limit|N·m$|N·m \(theme\)|^120/.test(nm)) return ser.replace('<a:prstDash val="solid"/>', '<a:prstDash val="dash"/>');
+      if (/Reference|Target|limit|N·m$|N·m \(theme\)|^120/.test(nm)) return ser.replace('<a:prstDash val="solid"/>', '<a:prstDash val="dash"/>');
       return ser;
     });
     zip.file(k, x);
