@@ -1,79 +1,87 @@
-clear all; clc;
+clear all; clc; close all;
 
 % Include all helper function files
-addpath(genpath(fullfile(pwd, 'helpers')))
-
-% Simulation definitions (sampling time, sim time, initial state)
-horizon = 3;
-
-%% INIT FOR LAB
-Ts_lab = 0.02;
-sim_T_lab = 2;
-
-x0_ref_null_lab = [2; 100]; % - ref 0 (these should be coded into the JSON files)
-x0_ref_100_lab = [0; 0];   %  - ref 100 (these should be coded into the JSON files)
-
-cfg_file_lab = './laboratory/laboratory_ss.json';
-cfg_file_lab_io = './laboratory/laboratory_io.json';
-
-%% INIT FOR PROJ
-Ts_proj = 0.01;
-sim_T_prj = 30;
-
-x0_ref_null_proj = [0; 10; 0]; % - ref 0 (these should be coded into the JSON files)
-x0_ref_100_proj = [0; 10; 0];   %  - ref 100 (these should be coded into the JSON files)
-
-cfg_file_proj = './project/project_ss.json';
-cfg_file_proj_io = './project/project_io.json';
-
-%% RUN OPEN LOOP - TEST NOT WORKING
-%result_u_0 = runOpenLoop(Ts, sim_T_prj, x0_ref_100, cfg_file_proj,
-%"coded");  % RUNOPENLOOP DOESN T WORK
-
-
+addpath(genpath(fullfile(pwd, 'libraries')))
 
 %% --------------------------------------------------------------------- %
-%                             FOR LABORATORY                             %
+%                               SETTINGS                                 %
 % --------------------------------------------------------------------- %%
-% %% RUN MPC - UNCONSTRAINED - REF 0
-% result_u_0 = runMPCStudy(Ts_lab, sim_T_lab, x0_ref_null_lab, cfg_file_lab, "unconstrained", "coded", horizon);
-% 
-% %% RUN MPC - UNCONSTRAINED - REF SET
-% result_u_c = runMPCStudy(Ts_lab, sim_T_lab, x0_ref_100_lab, cfg_file_lab, "unconstrained", "coded", horizon);
-% 
-% %% RUN MPC - CONSTRAINED - REF 0
-% result_c_0 = runMPCStudy(Ts_lab, sim_T_lab, x0_ref_null_lab, cfg_file_lab, "constrained", "zero", horizon);
-% 
-% %% RUN MPC - CONSTRAINED - REF SET
-% result_c_c = runMPCStudy(Ts_lab, sim_T_lab, x0_ref_100_lab, cfg_file_lab, "constrained", "coded", horizon);
+% LABORATORY
+lab.Ts        = 0.02;
+lab.sim_T     = 2;
+lab.horizonSS = 3;                              % SS-MPC prediction horizon
+lab.x0_ref0   = [2; 100];                       % initial state, ref 0 scenario
+lab.x0_refSet = [0; 0];                         % initial state, ref set scenario
+lab.cfgSS     = './laboratory/laboratory_ss.json';
+lab.cfgIO     = './laboratory/laboratory_io.json';   % hp, lambda read from JSON
 
-
-%% RUN MPC - IO (input-output model, RST form, unconstrained)
-% result_io_lab = runMPCStudyIO(Ts_lab, sim_T_lab, cfg_file_lab_io, "coded", horizon);
-
-
+% PROJECT
+proj.Ts        = 0.01;
+proj.sim_T     = 30;
+proj.horizonSS = 10;                            % SS-MPC prediction horizon
+proj.x0_ref0   = [0; 10; 0];
+proj.x0_refSet = [0; 10; 0];
+proj.cfgSS     = './project/project_ss.json';
+proj.cfgIO     = './project/project_io.json';       % hp, lambda read from JSON
 
 %% --------------------------------------------------------------------- %
-%                             FOR PROJECT                                %
+%                                 MENUS                                  %
 % --------------------------------------------------------------------- %%
-%% RUN MPC - UNCONSTRAINED - REF 0
-result_u_0 = runMPCStudy(Ts_proj, sim_T_prj, x0_ref_null_proj, cfg_file_proj, "unconstrained", "zero", horizon);
+% 1) Laboratory or project
+studyChoice = menu('Select the study', 'Laboratory', 'Project');
+switch studyChoice
+    case 1
+        cfg = lab;   studyName = 'Laboratory';
+    case 2
+        cfg = proj;  studyName = 'Project';
+    otherwise
+        disp('No study selected. Exiting.'); return;
+end
 
-%% RUN MPC - UNCONSTRAINED - REF SET
-result_u_c = runMPCStudy(Ts_proj, sim_T_prj, x0_ref_null_proj, cfg_file_proj, "unconstrained", "coded", horizon);
+% 2) State-space or input-output model
+modelChoice = menu(sprintf('%s - select the model', studyName), ...
+                   'SS (state-space MPC)', 'IO (input-output MPC)');
 
-%% RUN MPC - CONSTRAINED - REF 0
-result_c_0 = runMPCStudy(Ts_proj, sim_T_prj, x0_ref_null_proj, cfg_file_proj, "constrained", "zero", horizon);
+switch modelChoice
+    case 1  %% ------------------------- SS -------------------------- %%
+        % 3) Scenario
+        scenarioChoice = menu(sprintf('%s - SS scenario', studyName), ...
+            'Unconstrained - ref 0', ...
+            'Unconstrained - ref set', ...
+            'Constrained - ref 0', ...
+            'Constrained - ref set', ...
+            'All 4 scenarios');
 
-%% RUN MPC - CONSTRAINED - REF SET
-result_c_c = runMPCStudy(Ts_proj, sim_T_prj, x0_ref_null_proj, cfg_file_proj, "constrained", "coded", horizon);
+        %               constraint mode   reference  initial state
+        scenarios = { "unconstrained",  "zero",    cfg.x0_ref0;
+                      "unconstrained",  "coded",   cfg.x0_refSet;
+                      "constrained",    "zero",    cfg.x0_ref0;
+                      "constrained",    "coded",   cfg.x0_refSet };
 
+        if scenarioChoice == 0
+            disp('No scenario selected. Exiting.'); return;
+        elseif scenarioChoice == 5
+            toRun = 1:4;
+        else
+            toRun = scenarioChoice;
+        end
 
-%% RUN MPC - IO (input-output model, RST form, unconstrained)
-% result_io_proj = runMPCStudyIO(Ts_proj, sim_T_prj, cfg_file_proj_io, "coded", horizon);
+        results = cell(1, numel(toRun));
+        for k = 1:numel(toRun)
+            s = toRun(k);
+            fprintf('\n=== %s | SS | %s | ref %s ===\n', ...
+                studyName, scenarios{s, 1}, scenarios{s, 2});
+            results{k} = runMPCStudy(cfg.Ts, cfg.sim_T, scenarios{s, 3}, ...
+                cfg.cfgSS, scenarios{s, 1}, scenarios{s, 2}, cfg.horizonSS);
+        end
 
+    case 2  %% ------------------------- IO -------------------------- %%
+        % Unconstrained I/O MPC (RST form); hp and lambda come from the JSON
+        fprintf('\n=== %s | IO ===\n', studyName);
+        result_io = runMPCStudyIO(cfg.Ts, cfg.sim_T, cfg.cfgIO, "coded");
 
-% [Pold, Qold, Rold] = tunePQRWeightsFromJson_old(cfg_file_proj, Ts_proj, sim_T_prj, x0_ref_100_proj, "coded", horizon);
-% 
-% [P, Q, R, wBest] = tunePQRWeightsFromJson( ...
-%     cfg_file_proj, Ts_proj, sim_T_prj, x0_ref_100_proj, "coded", horizon, true);
+    otherwise
+        disp('No model selected. Exiting.'); return;
+end
+
+% [P, Q, R] = tuneMpcWeightsFromJson(proj.cfgSS, proj.Ts, proj.sim_T, proj.x0_refSet, "coded", proj.horizonSS);
