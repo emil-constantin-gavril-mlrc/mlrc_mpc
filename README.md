@@ -13,7 +13,8 @@ The repository currently focuses on state-space MPC. It includes:
 - closed-loop plotting and result collection;
 - bounded tuning of diagonal \(P\), \(Q\), and \(R\) matrices.
 
-Input-output/Diophantine-equation MPC is planned for later and is not yet part of the main implementation.
+Input-output/Diophantine-equation MPC is also available for both models through an unchanged
+polynomial RST implementation.
 
 ## Current implementation
 
@@ -23,6 +24,9 @@ Experiment definitions are stored as JSON:
 
 - `src/laboratory/laboratory_ss.json` — two-state DC-motor laboratory model.
 - `src/project/project_ss.json` — three-state drivetrain project model.
+- `src/laboratory/laboratory_io.json` — DC-motor transfer-function and I/O-MPC settings.
+- `src/project/project_io.json` — drivetrain transfer function derived from the current
+  `project_ss.json` state-space model, with the same physical data and constraints.
 
 Each configuration contains:
 
@@ -70,6 +74,17 @@ Main simulation helpers are in `src/helpers/`:
 | `simulateAndPlotMPC_QP.m` | Simulate constrained MPC using `quadprog` |
 | `tunePQRWeightsFromJson.m` | Tune diagonal penalty matrices and optionally save them |
 | `runOpenLoop.m` | Open-loop plant helper |
+| `runMPCStudyIO.m` | Build and run an input-output MPC scenario |
+| `solveDiophantineIO.m` | Solve the recursive Diophantine equations and prediction matrix |
+| `computeRST_IO.m` | Compute the predictive RST control polynomials |
+| `simulateAndPlotMPC_IO.m` | Simulate and plot an RST closed loop |
+
+Run the input-output implementation with:
+
+```matlab
+result = runMPCStudyIO( ...
+    0.02, 2, "./laboratory/laboratory_io.json", "coded", 3);
+```
 
 `src/main.m` contains prepared experiments for the laboratory and project models.
 
@@ -127,12 +142,12 @@ Implemented:
 - [x] closed-loop simulation and plotting
 - [x] robust diagonal \(P,Q,R\) tuning
 - [x] optional surgical JSON updates for tuned penalties
+- [x] input-output/Diophantine MPC and RST control for laboratory and project configurations
 
 In progress / not yet integrated:
 
 - [ ] resolve the absolute-versus-shifted constrained-MPC coordinate choice consistently in source code;
 - [ ] extend verification of all project model constraints;
-- [ ] implement and integrate the input-output/Diophantine MPC path;
 - [ ] consolidate temporary experiment scripts and reports.
 
 ## Running the MATLAB project
