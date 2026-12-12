@@ -1,7 +1,7 @@
 clear all; clc; close all;
 
 % Include all helper function files
-addpath(genpath(fullfile(pwd, 'libraries')))
+addpath(genpath(fullfile(pwd, 'helpers')))
 
 %% --------------------------------------------------------------------- %
 %                               SETTINGS                                 %
