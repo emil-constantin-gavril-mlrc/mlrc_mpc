@@ -1,5 +1,5 @@
 function [uHist, yHist, wHist, t] = simulateAndPlotMPC_IO( ...
-    A, B, d, R, S, T, D, refSchedule, sim_T, Ts)
+    A, B, d, R, S, T, D, refSchedule, sim_T, Ts, uMin, uMax, uLabel, yLabel)
 %SIMULATEANDPLOTMPC_IO Closed-loop simulation of the I/O predictive controller
 % in the standard RST structure (Laboratory_IO, slides 20-21, Fig. 7).
 %
@@ -7,6 +7,17 @@ function [uHist, yHist, wHist, t] = simulateAndPlotMPC_IO( ...
 % Control  : R(z^-1) D(z^-1) u(t) = T(z^-1) w(t+hp) - S(z^-1) y(t)   eq. (20)
 %
 % The set-point r(t) from the JSON schedule is applied as w(t+hp).
+%
+% Optional arguments (empty = default):
+%   uMin, uMax - actuator saturation applied inside the recursion, so the
+%                controller sees the command it really applies (anti-windup).
+%                Leave them empty for the pure unconstrained I/O law.
+%   uLabel, yLabel - axis labels of the two plots.
+
+    if nargin < 11 || isempty(uMin),  uMin = -Inf;  end
+    if nargin < 12 || isempty(uMax),  uMax = +Inf;  end
+    if nargin < 13 || isempty(uLabel), uLabel = 'Armature voltage [V]'; end
+    if nargin < 14 || isempty(yLabel), yLabel = 'Rotor angular velocity [rad/s]'; end
 
     A = A(:).'; B = B(:).'; R = R(:).'; S = S(:).'; T = T(:).'; D = D(:).';
 
@@ -41,7 +52,8 @@ function [uHist, yHist, wHist, t] = simulateAndPlotMPC_IO( ...
         for i = 0:numel(T) - 1
             u = u + T(i + 1) * past(wHist, k - i);
         end
-        uHist(k) = u / RD(1);
+        u = u / RD(1);
+        uHist(k) = min(max(u, uMin), uMax);   % actuator limits, inside the recursion
     end
 
     figure;
@@ -49,7 +61,7 @@ function [uHist, yHist, wHist, t] = simulateAndPlotMPC_IO( ...
     stairs(t, uHist, 'b', 'LineWidth', 1.5);
     grid on;
     xlabel('Time [s]');
-    ylabel('Armature voltage [V]');
+    ylabel(uLabel);
     title('I/O-MPC closed-loop response');
 
     subplot(2, 1, 2);
@@ -59,7 +71,7 @@ function [uHist, yHist, wHist, t] = simulateAndPlotMPC_IO( ...
     hold off
     grid on;
     xlabel('Time [s]');
-    ylabel('Rotor angular velocity [rad/s]');
+    ylabel(yLabel);
     legend('Reference', 'Output', 'Location', 'best');
 end
 

@@ -1,0 +1,131 @@
+﻿slide size 12192000 6858000 13.333333333333334 7.5
+layouts: [(0, 'DEFAULT'), (1, 'DARK_TITLE'), (2, 'SECTION'), (3, 'CONTENT')]
+
+===== SLIDE 3  layout=CONTENT =====
+ [PLACEHOLDER (14)] name='Text 0' x=0.60 y=0.30 w=12.10 h=0.85 fill=BACKGROUND (5)
+     lvl0 'Two ways to look ahead'  {fs=30.0 b=True i=None font=None color=inherit}
+ [AUTO_SHAPE (1)] name='card' x=0.60 y=1.50 w=5.95 h=4.15 fill=solid theme:BACKGROUND_2 (16)
+ [AUTO_SHAPE (1)] name='chip State-space MPC' x=0.85 y=1.70 w=3.60 h=0.36 fill=solid 2A9D8F
+ [TEXT_BOX (17)] name='Text 3' x=0.85 y=1.70 w=3.60 h=0.36 fill=BACKGROUND (5)
+     lvl0 'SS (state-space) MPC'  {fs=12.0 b=True i=None font=None color=FFFFFF}
+ [TEXT_BOX (17)] name='Text 4' x=0.90 y=2.25 w=5.40 h=0.85 fill=BACKGROUND (5)
+     lvl0 'Inside view: tracks the machine’s internal quantities (current, speeds'  {fs=18.0 b=True i=None font=Cambria color=inherit}
+ [TEXT_BOX (17)] name='Text 5' x=0.90 y=3.15 w=5.40 h=2.40 fill=BACKGROUND (5)
+     lvl0 'Plans directly with physical limits → the QP version guarantees them t'  {fs=16.0 b=None i=None font=None color=inherit | fs=16.0 b=None i=None font=None color=inherit}
+     lvl0 'Needs every internal quantity measured or estimated'  {fs=16.0 b=None i=None font=None color=inherit}
+     lvl0 'Hits the target exactly only if the model is exact'  {fs=16.0 b=None i=None font=None color=inherit}
+ [AUTO_SHAPE (1)] name='card' x=6.75 y=1.50 w=5.95 h=4.15 fill=solid theme:BACKGROUND_2 (16)
+ [AUTO_SHAPE (1)] name='chip GPC (input–output MPC)' x=7.00 y=1.70 w=3.60 h=0.36 fill=solid E76F51
+ [TEXT_BOX (17)] name='Text 8' x=7.00 y=1.70 w=3.60 h=0.36 fill=BACKGROUND (5)
+     lvl0 'GPC (input–output) MPC'  {fs=12.0 b=True i=None font=None color=FFFFFF}
+ [TEXT_BOX (17)] name='Text 9' x=7.05 y=2.25 w=5.40 h=0.85 fill=BACKGROUND (5)
+     lvl0 'Outside view: uses only the command history and the measured output.'  {fs=18.0 b=True i=None font=Cambria color=inherit}
+ [TEXT_BOX (17)] name='Text 10' x=7.05 y=3.15 w=5.40 h=2.40 fill=BACKGROUND (5)
+     lvl0 'Built-in integrator (D polynomial) → no steady-state error'  {fs=16.0 b=None i=None font=None color=inherit}
+     lvl0 'Smooth commands: it penalizes changes, not individual values'  {fs=16.0 b=None i=None font=None color=inherit}
+     lvl0 'Its unconstrained form does not impose limits for IO values the way th'  {fs=16.0 b=None i=None font=None color=inherit}
+ [AUTO_SHAPE (1)] name='card' x=0.60 y=5.85 w=12.10 h=0.90 fill=solid F3F7F8
+ [TEXT_BOX (17)] name='Text 12' x=0.85 y=5.92 w=11.60 h=0.76 fill=BACKGROUND (5)
+     lvl0 'GPC = Generalized Predictive Control (Clarke et al., 1987). We modeled'  {fs=14.0 b=True i=None font=None color=inherit | fs=14.0 b=None i=None font=None color=inherit}
+ [PLACEHOLDER (14)] name='Slide Number Placeholder 0' x=12.35 y=6.95 w=0.60 h=0.35 fill=none
+
+===== SLIDE 5  layout=CONTENT =====
+ [PLACEHOLDER (14)] name='Text 0' x=0.60 y=0.30 w=12.10 h=0.85 fill=BACKGROUND (5)
+     lvl0 'What we found, in one slide'  {fs=30.0 b=True i=None font=None color=inherit}
+ [AUTO_SHAPE (1)] name='card' x=0.60 y=1.50 w=5.95 h=2.45 fill=solid theme:BACKGROUND_2 (16)
+ [TEXT_BOX (17)] name='Text 2' x=0.90 y=1.75 w=5.40 h=0.75 fill=BACKGROUND (5)
+     lvl0 'DC motor - 200 V vs 15 V'  {fs=34.0 b=True i=None font=Cambria color=264653}
+ [TEXT_BOX (17)] name='Text 3' x=0.90 y=2.55 w=5.40 h=0.38 fill=BACKGROUND (5)
+     lvl0 'Limits must be built in'  {fs=18.0 b=True i=None font=None color=inherit}
+ [TEXT_BOX (17)] name='Text 4' x=0.90 y=3.00 w=5.40 h=0.85 fill=BACKGROUND (5)
+     lvl0 'Without them, the motor controller asks for 13× the available voltage.'  {fs=15.0 b=None i=None font=None color=inherit}
+ [AUTO_SHAPE (1)] name='card' x=6.75 y=1.50 w=5.95 h=2.45 fill=solid theme:BACKGROUND_2 (16)
+ [TEXT_BOX (17)] name='Text 6' x=7.05 y=1.75 w=5.40 h=0.75 fill=BACKGROUND (5)
+     lvl0 'IO - 0 steady state error'  {fs=34.0 b=True i=None font=Cambria color=E76F51}
+ [TEXT_BOX (17)] name='Text 7' x=7.05 y=2.55 w=5.40 h=0.38 fill=BACKGROUND (5)
+     lvl0 'GPC shrugs off disturbances'  {fs=18.0 b=True i=None font=None color=inherit}
+ [TEXT_BOX (17)] name='Text 8' x=7.05 y=3.00 w=5.40 h=0.85 fill=BACKGROUND (5)
+     lvl0 'Integrator allows for efficient target tracking; state-space MPC does '  {fs=15.0 b=None i=None font=None color=inherit}
+ [AUTO_SHAPE (1)] name='card' x=0.60 y=4.20 w=5.95 h=2.45 fill=solid theme:BACKGROUND_2 (16)
+ [TEXT_BOX (17)] name='Text 10' x=0.90 y=4.45 w=5.40 h=0.75 fill=BACKGROUND (5)
+     lvl0 'Drivetrain - 1.8 s vs 2.4 s'  {fs=34.0 b=True i=None font=Cambria color=2A9D8F}
+ [TEXT_BOX (17)] name='Text 11' x=0.90 y=5.25 w=5.40 h=0.38 fill=BACKGROUND (5)
+     lvl0 'Same look-ahead, similar speed'  {fs=18.0 b=True i=None font=None color=inherit}
+ [TEXT_BOX (17)] name='Text 12' x=0.90 y=5.70 w=5.40 h=0.85 fill=BACKGROUND (5)
+     lvl0 'On the drivetrain both methods reach the target in about two seconds.'  {fs=15.0 b=None i=None font=None color=inherit}
+ [AUTO_SHAPE (1)] name='card' x=6.75 y=4.20 w=5.95 h=2.45 fill=solid theme:BACKGROUND_2 (16)
+ [TEXT_BOX (17)] name='Text 14' x=7.05 y=4.45 w=5.90 h=0.75 fill=BACKGROUND (5)
+     lvl0 'Constraint cost - µs vs ms'  {fs=34.0 b=True i=None font=Cambria color=E9A23B}
+ [TEXT_BOX (17)] name='Text 15' x=7.05 y=5.25 w=5.40 h=0.38 fill=BACKGROUND (5)
+     lvl0 'Guarantees cost computation'  {fs=18.0 b=True i=None font=None color=inherit}
+ [TEXT_BOX (17)] name='Text 16' x=7.05 y=5.70 w=5.40 h=0.85 fill=BACKGROUND (5)
+     lvl0 'Solving the QP takes ~1000× longer than the unconstrained control laws'  {fs=15.0 b=None i=None font=None color=inherit}
+ [PLACEHOLDER (14)] name='Slide Number Placeholder 0' x=12.35 y=6.95 w=0.60 h=0.35 fill=none
+
+===== SLIDE 6  layout=CONTENT =====
+ [PLACEHOLDER (14)] name='Text 0' x=0.60 y=0.30 w=12.10 h=0.85 fill=BACKGROUND (5)
+     lvl0 'DC motor: without limits, it asks for 200 V'  {fs=30.0 b=True i=None font=None color=inherit}
+ [CHART (3)] name='Chart 0' x=0.60 y=1.35 w=6.00 h=4.35 fill=err:'GraphicFrame' object has no attribute 'fill'
+ [CHART (3)] name='Chart 1' x=6.75 y=1.35 w=6.00 h=4.35 fill=err:'GraphicFrame' object has no attribute 'fill'
+ [AUTO_SHAPE (1)] name='card' x=0.60 y=5.85 w=2.90 h=0.95 fill=solid F3F7F8
+ [TEXT_BOX (17)] name='Text 2' x=0.75 y=5.90 w=1.60 h=0.40 fill=BACKGROUND (5)
+     lvl0 'SS-MPC'  {fs=13.0 b=True i=None font=None color=2A9D8F}
+ [TEXT_BOX (17)] name='Text 3' x=2.30 y=5.90 w=1.10 h=0.40 fill=BACKGROUND (5)
+     lvl0 '200 V'  {fs=18.0 b=True i=None font=Cambria color=inherit}
+ [TEXT_BOX (17)] name='Text 4' x=0.75 y=6.32 w=2.60 h=0.40 fill=BACKGROUND (5)
+     lvl0 'fastest, but impossible'  {fs=12.0 b=None i=None font=None color=inherit}
+ [AUTO_SHAPE (1)] name='card' x=3.65 y=5.85 w=2.90 h=0.95 fill=solid F3F7F8
+ [TEXT_BOX (17)] name='Text 6' x=3.80 y=5.90 w=1.60 h=0.40 fill=BACKGROUND (5)
+     lvl0 'GPC - FALSE'  {fs=13.0 b=True i=None font=None color=E76F51}
+ [TEXT_BOX (17)] name='Text 7' x=5.35 y=5.90 w=1.10 h=0.40 fill=BACKGROUND (5)
+     lvl0 '40 V'  {fs=18.0 b=True i=None font=Cambria color=inherit}
+ [TEXT_BOX (17)] name='Text 8' x=3.80 y=6.32 w=2.60 h=0.40 fill=BACKGROUND (5)
+     lvl0 'gentler, still too much'  {fs=12.0 b=None i=None font=None color=inherit}
+ [AUTO_SHAPE (1)] name='card' x=6.70 y=5.85 w=2.90 h=0.95 fill=solid F3F7F8
+ [TEXT_BOX (17)] name='Text 10' x=6.85 y=5.90 w=1.60 h=0.40 fill=BACKGROUND (5)
+     lvl0 'SS-MPC + QP'  {fs=13.0 b=True i=None font=None color=264653}
+ [TEXT_BOX (17)] name='Text 11' x=8.40 y=5.90 w=1.10 h=0.40 fill=BACKGROUND (5)
+     lvl0 '15 V'  {fs=18.0 b=True i=None font=Cambria color=inherit}
+ [TEXT_BOX (17)] name='Text 12' x=6.85 y=6.32 w=2.60 h=0.40 fill=BACKGROUND (5)
+     lvl0 'on target in ~0.15 s'  {fs=12.0 b=None i=None font=None color=inherit}
+ [AUTO_SHAPE (1)] name='card' x=9.75 y=5.85 w=2.90 h=0.95 fill=solid F3F7F8
+ [TEXT_BOX (17)] name='Text 14' x=9.90 y=5.90 w=1.60 h=0.40 fill=BACKGROUND (5)
+     lvl0 'GPC + clipping - FALSE'  {fs=13.0 b=True i=None font=None color=E9A23B}
+ [TEXT_BOX (17)] name='Text 15' x=11.45 y=5.90 w=1.10 h=0.40 fill=BACKGROUND (5)
+     lvl0 '15 V'  {fs=18.0 b=True i=None font=Cambria color=inherit}
+ [TEXT_BOX (17)] name='Text 16' x=9.90 y=6.32 w=2.60 h=0.40 fill=BACKGROUND (5)
+     lvl0 'on target in 0.20 s'  {fs=12.0 b=None i=None font=None color=inherit}
+ [PLACEHOLDER (14)] name='Slide Number Placeholder 0' x=12.35 y=6.95 w=0.60 h=0.35 fill=none
+
+===== SLIDE 7  layout=CONTENT =====
+ [PLACEHOLDER (14)] name='Text 0' x=0.60 y=0.30 w=12.10 h=0.85 fill=BACKGROUND (5)
+     lvl0 'Drivetrain: the right tuning makes all the difference'  {fs=30.0 b=True i=None font=None color=inherit}
+ [CHART (3)] name='Chart 0' x=0.60 y=1.35 w=7.60 h=5.40 fill=err:'GraphicFrame' object has no attribute 'fill'
+ [AUTO_SHAPE (1)] name='card' x=8.45 y=1.45 w=4.25 h=2.55 fill=solid F3F7F8
+ [TEXT_BOX (17)] name='Text 2' x=8.70 y=1.60 w=3.80 h=0.40 fill=BACKGROUND (5)
+     lvl0 'Original tuning'  {fs=18.0 b=True i=None font=None color=7B5EA7}
+ [TEXT_BOX (17)] name='Text 3' x=8.70 y=2.05 w=3.80 h=1.80 fill=BACKGROUND (5)
+     lvl0 'It weighted only the shaft twist, so the controller barely reacted – t'  {fs=15.0 b=None i=None font=None color=inherit}
+ [AUTO_SHAPE (1)] name='card' x=8.45 y=4.20 w=4.25 h=2.55 fill=solid F3F7F8
+ [TEXT_BOX (17)] name='Text 5' x=8.70 y=4.35 w=3.80 h=0.40 fill=BACKGROUND (5)
+     lvl0 'Re-tuned'  {fs=18.0 b=True i=None font=None color=2A9D8F}
+ [TEXT_BOX (17)] name='Text 6' x=8.70 y=4.80 w=3.80 h=1.80 fill=BACKGROUND (5)
+     lvl0 'Weight on the wheel speed and a 1-second look-ahead: on target in 1.8 '  {fs=15.0 b=None i=None font=None color=inherit}
+ [PLACEHOLDER (14)] name='Slide Number Placeholder 0' x=12.35 y=6.95 w=0.60 h=0.35 fill=none
+
+===== SLIDE 12  layout=CONTENT =====
+ [PLACEHOLDER (14)] name='Text 0' x=0.60 y=0.30 w=12.10 h=0.85 fill=BACKGROUND (5)
+     lvl0 'Scorecard'  {fs=30.0 b=True i=None font=None color=inherit}
+ [TABLE (19)] name='Table 0' x=0.60 y=1.45 w=12.10 h=1.00 fill=err:'GraphicFrame' object has no attribute 'fill'
+     table 7x4 colw=[5.2, 2.3, 2.3, 2.3] rowh=[0.56, 0.56, 0.56, 0.56, 0.56, 0.56, 0.56]
+     row0 ''{SOLID (1)|} ; 'SS-MPC'{SOLID (1)|fs=16.0 b=True i=None font=None color=FFFFFF} ; 'SS-MPC + QP'{SOLID (1)|fs=16.0 b=True i=None font=None color=FFFFFF} ; 'GPC'{SOLID (1)|fs=16.0 b=True i=None font=None color=FFFFFF}
+     row1 'Fast response'{SOLID (1)|fs=16.0 b=None i=None font=None color=15232D} ; '✓'{SOLID (1)|fs=20.0 b=True i=None font=None color=2A9D8F} ; '✓'{SOLID (1)|fs=20.0 b=True i=None font=None color=2A9D8F} ; '✓'{SOLID (1)|fs=20.0 b=True i=None font=None color=2A9D8F}
+     row2 'Guaranteed to resp'{SOLID (1)|fs=16.0 b=None i=None font=None color=15232D} ; '✗'{SOLID (1)|fs=20.0 b=True i=None font=None color=C0392B} ; '✓'{SOLID (1)|fs=20.0 b=True i=None font=None color=2A9D8F} ; 'only by clipping'{SOLID (1)|fs=15.0 b=True i=None font=None color=B7791F}
+     row3 'Zero lasting error'{SOLID (1)|fs=16.0 b=None i=None font=None color=15232D} ; '✗'{SOLID (1)|fs=20.0 b=True i=None font=None color=C0392B} ; '✗'{SOLID (1)|fs=20.0 b=True i=None font=None color=C0392B} ; '✓'{SOLID (1)|fs=20.0 b=True i=None font=None color=2A9D8F}
+     row4 'Smooth commands'{SOLID (1)|fs=16.0 b=None i=None font=None color=15232D} ; '✗'{SOLID (1)|fs=20.0 b=True i=None font=None color=C0392B} ; 'partly'{SOLID (1)|fs=15.0 b=True i=None font=None color=B7791F} ; '✓'{SOLID (1)|fs=20.0 b=True i=None font=None color=2A9D8F}
+     row5 'Light computation'{SOLID (1)|fs=16.0 b=None i=None font=None color=15232D} ; '✓'{SOLID (1)|fs=20.0 b=True i=None font=None color=2A9D8F} ; '~1–2 ms'{SOLID (1)|fs=15.0 b=True i=None font=None color=B7791F} ; '✓'{SOLID (1)|fs=20.0 b=True i=None font=None color=2A9D8F}
+     row6 'Needs only the mea'{SOLID (1)|fs=16.0 b=None i=None font=None color=15232D} ; '✗'{SOLID (1)|fs=20.0 b=True i=None font=None color=C0392B} ; '✗'{SOLID (1)|fs=20.0 b=True i=None font=None color=C0392B} ; '✓'{SOLID (1)|fs=20.0 b=True i=None font=None color=2A9D8F}
+ [AUTO_SHAPE (1)] name='bottom line' x=0.60 y=5.65 w=12.10 h=1.10 fill=solid theme:TEXT_1 (13)
+ [TEXT_BOX (17)] name='Text 2' x=0.90 y=5.75 w=11.50 h=0.90 fill=BACKGROUND (5)
+     lvl0 'Bottom line: performance is similar – choose state-space MPC + QP when'  {fs=17.0 b=True i=None font=None color=2A9D8F | fs=17.0 b=None i=None font=None color=FFFFFF}
+ [PLACEHOLDER (14)] name='Slide Number Placeholder 0' x=12.35 y=6.95 w=0.60 h=0.35 fill=none

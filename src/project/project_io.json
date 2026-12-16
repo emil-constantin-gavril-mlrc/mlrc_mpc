@@ -34,7 +34,12 @@
     "hp": 100,
     "lambda": 1,
     "C": [1],
-    "D": [1, -1]
+    "D": [1, -1],
+    "saturation": true
+  },
+  "plotLabels": {
+    "u": "Engine torque [N.m]",
+    "y": "Wheel angular velocity [rad/s]"
   },
   "constraints": {
     "referencesZero": [
@@ -44,8 +49,8 @@
       [0.0, 20],
       [15.0, 50]
     ],
-    "u_min": -100,
-    "u_max": 100,
+    "u_min": 0,
+    "u_max": 120,
     "y_min": -100,
     "y_max": 100
   }

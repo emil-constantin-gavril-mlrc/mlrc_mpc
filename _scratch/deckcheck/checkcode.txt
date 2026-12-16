@@ -1,0 +1,16 @@
+﻿main.m:1 Using 'clear' with the 'all' option usually decreases code performance and is often unnecessary.
+CHECKCODE OK helpers\runMPCStudyIO.m
+CHECKCODE OK helpers\simulateAndPlotMPC_IO.m
+helpers\runMPCStudy.m:46 Value assigned to variable might be unused.
+helpers\runMPCStudy.m:47 Value assigned to variable might be unused.
+helpers\runMPCStudy.m:48 Value assigned to variable might be unused.
+OLD JSON fields: physical, stateSpace, penalMatrices, constraints
+matlab.exe : {Unrecognized field name "N".
+At line:1 char:129
++ ... ew($false); & "C:\Program Files\MATLAB\R2025b\bin\matlab.exe" -batch  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ({Unrecognized field name "N".:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+} 
+ERROR: MATLAB error Exit Status: 0x00000001

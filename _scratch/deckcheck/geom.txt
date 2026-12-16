@@ -1,0 +1,107 @@
+﻿slide 13.333 x 7.500 in
+=== SLIDE 5 ===
+  PLACEHOLDER (14)           Title 1        x0.60 y0.30 w12.10 h0.85 ph=TITLE (1)
+      text est 0.10 in vs box 0.85 in  (11%) 
+  TEXT_BOX (17)              TextBox 2      x0.60 y0.30 w12.10 h0.85
+      text est 0.67 in vs box 0.85 in  (79%) 
+  AUTO_SHAPE (1)             Rounded Rectangle 3 x0.60 y1.45 w4.55 h4.25
+      text est 0.10 in vs box 4.25 in  (2%) 
+  AUTO_SHAPE (1)             Rounded Rectangle 4 x0.85 y1.62 w3.30 h0.36
+      text est 0.24 in vs box 0.36 in  (66%) 
+  TEXT_BOX (17)              TextBox 5      x0.85 y2.10 w4.05 h3.45
+      text est 4.01 in vs box 3.45 in  (116%) OVERFLOW
+  AUTO_SHAPE (1)             Rounded Rectangle 6 x5.40 y1.45 w3.60 h4.25
+      text est 0.10 in vs box 4.25 in  (2%) 
+  AUTO_SHAPE (1)             Rounded Rectangle 7 x5.65 y1.62 w2.60 h0.36
+      text est 0.24 in vs box 0.36 in  (66%) 
+  TEXT_BOX (17)              TextBox 8      x5.65 y2.10 w3.10 h0.45
+      text est 0.69 in vs box 0.45 in  (154%) OVERFLOW
+  TEXT_BOX (17)              TextBox 9      x5.65 y2.62 w3.10 h3.00
+      text est 2.94 in vs box 3.00 in  (97%) 
+  AUTO_SHAPE (1)             Rounded Rectangle 10 x9.25 y1.45 w3.45 h4.25
+      text est 0.10 in vs box 4.25 in  (2%) 
+  AUTO_SHAPE (1)             Rounded Rectangle 11 x9.50 y1.62 w2.60 h0.36
+      text est 0.24 in vs box 0.36 in  (66%) 
+  TEXT_BOX (17)              TextBox 12     x9.50 y2.10 w2.95 h0.45
+      text est 0.38 in vs box 0.45 in  (84%) 
+  TEXT_BOX (17)              TextBox 13     x9.50 y2.58 w2.95 h1.30
+      text est 1.12 in vs box 1.30 in  (86%) 
+  TEXT_BOX (17)              TextBox 14     x9.50 y3.62 w2.95 h0.45
+      text est 0.38 in vs box 0.45 in  (84%) 
+  TEXT_BOX (17)              TextBox 15     x9.50 y4.10 w2.95 h1.05
+      text est 1.55 in vs box 1.05 in  (147%) OVERFLOW
+  TEXT_BOX (17)              TextBox 16     x9.50 y5.10 w2.95 h0.50
+      text est 0.60 in vs box 0.50 in  (120%) OVERFLOW
+  AUTO_SHAPE (1)             Rounded Rectangle 17 x0.60 y5.85 w12.10 h0.90
+      text est 0.10 in vs box 0.90 in  (11%) 
+  TEXT_BOX (17)              TextBox 18     x0.85 y5.93 w11.60 h0.76
+      text est 0.64 in vs box 0.76 in  (83%) 
+  worst fill ratio: 154%
+=== SLIDE 6 ===
+  PLACEHOLDER (14)           Title 1        x0.60 y0.30 w12.10 h0.85 ph=TITLE (1)
+      text est 0.10 in vs box 0.85 in  (11%) 
+  TEXT_BOX (17)              TextBox 2      x0.60 y0.30 w12.10 h0.85
+      text est 0.67 in vs box 0.85 in  (79%) 
+  AUTO_SHAPE (1)             Rounded Rectangle 3 x0.60 y1.45 w5.95 h4.30
+      text est 0.10 in vs box 4.30 in  (2%) 
+  AUTO_SHAPE (1)             Rounded Rectangle 4 x0.85 y1.62 w3.40 h0.36
+      text est 0.24 in vs box 0.36 in  (66%) 
+  TEXT_BOX (17)              TextBox 5      x0.85 y2.10 w5.45 h0.45
+      text est 0.42 in vs box 0.45 in  (92%) 
+  TEXT_BOX (17)              TextBox 6      x0.90 y2.62 w5.35 h1.95
+      text est 1.53 in vs box 1.95 in  (78%) 
+  TEXT_BOX (17)              TextBox 7      x0.90 y4.65 w5.35 h1.00
+      text est 1.18 in vs box 1.00 in  (118%) OVERFLOW
+  AUTO_SHAPE (1)             Rounded Rectangle 8 x6.75 y1.45 w5.95 h4.30
+      text est 0.10 in vs box 4.30 in  (2%) 
+  AUTO_SHAPE (1)             Rounded Rectangle 9 x7.00 y1.62 w3.70 h0.36
+      text est 0.24 in vs box 0.36 in  (66%) 
+  TEXT_BOX (17)              TextBox 10     x7.00 y2.10 w5.45 h0.45
+      text est 0.42 in vs box 0.45 in  (92%) 
+  TEXT_BOX (17)              TextBox 11     x7.05 y2.62 w5.35 h1.95
+      text est 1.53 in vs box 1.95 in  (78%) 
+  TEXT_BOX (17)              TextBox 12     x7.05 y4.65 w5.35 h1.00
+      text est 1.18 in vs box 1.00 in  (118%) OVERFLOW
+  AUTO_SHAPE (1)             Rounded Rectangle 13 x0.60 y5.85 w12.10 h0.90
+      text est 0.10 in vs box 0.90 in  (11%) 
+  TEXT_BOX (17)              TextBox 14     x0.85 y5.93 w11.60 h0.76
+      text est 0.64 in vs box 0.76 in  (83%) 
+  worst fill ratio: 118%
+=== SLIDE 7 ===
+  PLACEHOLDER (14)           Text 0         x0.60 y0.30 w12.10 h0.85 ph=TITLE (1)
+      text est 0.50 in vs box 0.85 in  (58%) 
+  AUTO_SHAPE (1)             card           x0.60 y1.50 w5.95 h2.45
+      text est 0.10 in vs box 2.45 in  (4%) 
+  TEXT_BOX (17)              Text 2         x0.90 y1.75 w5.40 h0.75
+      text est 1.13 in vs box 0.75 in  (151%) OVERFLOW
+  TEXT_BOX (17)              Text 3         x0.90 y2.55 w5.40 h0.38
+      text est 0.30 in vs box 0.38 in  (78%) 
+  TEXT_BOX (17)              Text 4         x0.90 y3.00 w5.40 h0.85
+      text est 0.50 in vs box 0.85 in  (58%) 
+  AUTO_SHAPE (1)             card           x6.75 y1.50 w5.95 h2.45
+      text est 0.10 in vs box 2.45 in  (4%) 
+  TEXT_BOX (17)              Text 6         x7.05 y1.75 w5.40 h0.75
+      text est 1.13 in vs box 0.75 in  (151%) OVERFLOW
+  TEXT_BOX (17)              Text 7         x7.05 y2.55 w5.40 h0.38
+      text est 0.30 in vs box 0.38 in  (78%) 
+  TEXT_BOX (17)              Text 8         x7.05 y3.00 w5.40 h0.85
+      text est 0.75 in vs box 0.85 in  (88%) 
+  AUTO_SHAPE (1)             card           x0.60 y4.20 w5.95 h2.45
+      text est 0.10 in vs box 2.45 in  (4%) 
+  TEXT_BOX (17)              Text 10        x0.90 y4.45 w5.40 h0.75
+      text est 1.13 in vs box 0.75 in  (151%) OVERFLOW
+  TEXT_BOX (17)              Text 11        x0.90 y5.25 w5.40 h0.38
+      text est 0.30 in vs box 0.38 in  (78%) 
+  TEXT_BOX (17)              Text 12        x0.90 y5.70 w5.40 h0.85
+      text est 0.50 in vs box 0.85 in  (58%) 
+  AUTO_SHAPE (1)             card           x6.75 y4.20 w5.95 h2.45
+      text est 0.10 in vs box 2.45 in  (4%) 
+  TEXT_BOX (17)              Text 14        x7.05 y4.45 w5.90 h0.75
+      text est 1.13 in vs box 0.75 in  (151%) OVERFLOW
+  TEXT_BOX (17)              Text 15        x7.05 y5.25 w5.40 h0.38
+      text est 0.30 in vs box 0.38 in  (78%) 
+  TEXT_BOX (17)              Text 16        x7.05 y5.70 w5.40 h0.85
+      text est 0.75 in vs box 0.85 in  (88%) 
+  PLACEHOLDER (14)           Slide Number Placehold x12.35 y6.95 w0.60 h0.35 ph=SLIDE_NUMBER (13)
+      text est 0.10 in vs box 0.35 in  (28%) 
+  worst fill ratio: 151%

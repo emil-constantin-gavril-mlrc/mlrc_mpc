@@ -1,0 +1,177 @@
+
+=== SHORT S01 ===
+TEXT: Predictive Control of a DC Motor and a Vehicle Drivetrain
+TEXT: State-space MPC vs input–output MPC (GPC): which one, and when?
+TEXT: Gavril Emil-Constantin · Minea Eduard-Constantin
+TEXT: Gheorghe Asachi Technical University of Iași · Faculty of Automatic Control and Computer Engineering
+      Master programme Machine Learning, Robotics and Control · Year II · Modelling and Predictive Control
+      Coordinator: Assoc. prof. dr. eng. Anca Maxim · Iași, December 2026
+
+=== SHORT S02 ===
+TEXT: Predictive control in one picture
+TEXT: 1
+TEXT: Predict
+TEXT: A model forecasts how the machine will respond in the next moments.
+TEXT: 2
+TEXT: Plan
+TEXT: Pick the best sequence of commands: reach the target without overusing the actuator.
+TEXT: 3
+TEXT: Act
+TEXT: Apply only the first command of the plan.
+TEXT: 4
+TEXT: Repeat
+TEXT: Measure again and re-plan at the next sample (every 10–20 ms).
+TEXT: Like a driver: you look a few hundred metres ahead, plan how to brake and steer, act a little – and keep re-planning as the road unfolds. The only question is which model the controller uses to look ahead.
+TEXT: 2
+
+=== SHORT S03 ===
+TEXT: Two ways to look ahead
+TEXT: SS (state-space) MPC
+TEXT: Inside view: tracks the machine’s internal quantities (current, speeds, shaft twist).
+TEXT: Plans directly with physical limits → the QP version guarantees them through standard constraints
+      Needs every internal quantity measured or estimated
+      Hits the target exactly only if the model is exact
+TEXT: GPC (input–output) MPC
+TEXT: Outside view: uses only the command history and the measured output.
+TEXT: Built-in integrator (D polynomial) → no steady-state error
+      Smooth commands: it penalizes changes, not individual values
+      Its standard form does not impose constraints the way the QP optimizer does for SS
+TEXT: GPC = Generalized Predictive Control (Clarke et al., 1987). We modeled controllers for both versions (SS & IO) of the two machines, plus a state-space version that solves an optimisation (QP) at every step to respect imposed constraints.
+TEXT: 3
+
+=== SHORT S04 ===
+TEXT: Two test machines
+TEXT: Laboratory
+TEXT: DC motor
+TEXT: We command
+TEXT: armature voltage
+TEXT: We control
+TEXT: rotor speed
+TEXT: Hard limit
+TEXT: ±15 V
+TEXT: Challenge
+TEXT: Very fast and easy to move – which tempts the controller to ask for far more voltage than the actuator could provide.
+TEXT: Project
+TEXT: Vehicle drivetrain
+TEXT: We command
+TEXT: engine torque
+TEXT: We control
+TEXT: wheel speed
+TEXT: Hard limit
+TEXT: 0 – 120 N·m (theoretical)
+TEXT: Challenge
+TEXT: A springy shaft that oscillates (spring-damper @2.4 Hz) and a heavy, slow vehicle (≈ 4 s). Holding 50 rad/s already requires 114 N·m.
+TEXT: 4
+
+=== SHORT S05 ===
+TEXT: What we found, in one slide
+TEXT: 200 V vs 15 V
+TEXT: Limits must be built in
+TEXT: Without them, the motor controller asks for 13× the available voltage. The QP version stays inside.
+TEXT: 0 error
+TEXT: GPC shrugs off disturbances
+TEXT: It always returns exactly to the target; state-space MPC keeps a small lasting error.
+TEXT: 1.8 s vs 2.4 s
+TEXT: Same look-ahead, similar speed
+TEXT: On the drivetrain both methods reach the target in about two seconds.
+TEXT: µs vs ms
+TEXT: Guarantees cost computation
+TEXT: Solving the QP takes ~1000× longer than the simple control laws – still fast enough.
+TEXT: 5
+
+=== SHORT S06 ===
+TEXT: DC motor: without limits, it asks for 200 V
+CHART title='Rotor speed' type=XY_SCATTER_LINES_NO_MARKERS (75) ncat=0 series=["'Target' n=101 min=100.0 max=200.0 first=[100.0, 100.0] last=[200.0, 200.0]", "'SS-MPC' n=101 min=0.0 max=210.087 first=[0.0, 66.4612] last=[200.0, 200.0]", "'SS-MPC + QP' n=101 min=0.0 max=201.176 first=[0.0, 5.06791] last=[200.0, 200.0]", "'GPC' n=101 min=0.0 max=207.108 first=[0.0, 7.06048] last=[200.0, 200.0]", "'GPC + clipping' n=101 min=0.0 max=202.597 first=[0.0, 5.06791] last=[200.0, 200.0]"]
+CHART title='Voltage (SS-MPC off the chart: 200 V)' type=XY_SCATTER_LINES_NO_MARKERS (75) ncat=0 series=["'+15 V limit' n=101 min=15.0 max=15.0 first=[15.0, 15.0] last=[15.0, 15.0]", "'−15 V limit' n=101 min=-15.0 max=-15.0 first=[-15.0, -15.0] last=[-15.0, -15.0]", "'SS-MPC + QP' n=101 min=-9.36881 max=15.0 first=[15.0, 15.0] last=[5.94532, 5.94532]", "'GPC' n=101 min=-6.20095 max=39.7721 first=[20.8976, 36.7995] last=[5.94532, 5.94532]", "'GPC + clipping' n=101 min=-1.15207 max=15.0 first=[15.0, 15.0] last=[5.94532, 5.94532]"]
+TEXT: SS-MPC
+TEXT: 200 V
+TEXT: fastest, but impossible
+TEXT: GPC
+TEXT: 40 V
+TEXT: gentler, still too much
+TEXT: SS-MPC + QP
+TEXT: 15 V
+TEXT: on target in 0.14 s
+TEXT: GPC + clipping
+TEXT: 15 V
+TEXT: on target in 0.20 s
+TEXT: 6
+
+=== SHORT S07 ===
+TEXT: Drivetrain: the right tuning makes all the difference
+CHART title='' type=XY_SCATTER_LINES_NO_MARKERS (75) ncat=0 series=["'Target' n=601 min=20.0 max=50.0 first=[20.0, 20.0] last=[50.0, 50.0]", "'Original tuning' n=601 min=0.0 max=49.2339 first=[0.0, 0.0312083] last=[49.2244, 49.2339]", "'Re-tuned' n=601 min=0.0 max=50.0122 first=[0.0, 0.290594] last=[50.0, 50.0]"]
+TEXT: Original tuning
+TEXT: It weighted only the shaft twist, so the controller barely reacted – the car still was not at speed after 15 s.
+TEXT: Re-tuned
+TEXT: Weight on the wheel speed and a 1-second look-ahead: on target in 1.8 s.
+TEXT: 7
+
+=== SHORT S08 ===
+TEXT: Drivetrain: same look-ahead, similar speed
+CHART title='Wheel speed' type=XY_SCATTER_LINES_NO_MARKERS (75) ncat=0 series=["'Target' n=601 min=20.0 max=50.0 first=[20.0, 20.0] last=[50.0, 50.0]", "'SS-MPC' n=601 min=0.0 max=50.0122 first=[0.0, 0.290594] last=[50.0, 50.0]", "'GPC' n=601 min=0.0 max=51.0086 first=[0.0, 6.6083e-05] last=[50.0, 50.0]"]
+CHART title='Engine torque after the second step' type=XY_SCATTER_LINES_NO_MARKERS (75) ncat=0 series=["'120 N·m limit' n=501 min=120.0 max=120.0 first=[120.0, 120.0] last=[120.0, 120.0]", "'SS-MPC' n=501 min=45.4596 max=698.861 first=[45.4596, 45.4596] last=[113.691, 113.686]", "'GPC' n=501 min=45.4596 max=410.153 first=[45.4596, 45.4596] last=[113.74, 113.736]"]
+TEXT: Time to target
+TEXT: 1.8 s vs 2.4 s
+TEXT: Overshoot
+TEXT: 0 % vs 3 %
+TEXT: Peak torque
+TEXT: 699 N·m vs 410 N·m
+TEXT: 8
+
+=== SHORT S09 ===
+TEXT: With the real engine limit, the engine is the bottleneck
+CHART title='Wheel speed (torque 0–120 N·m)' type=XY_SCATTER_LINES_NO_MARKERS (75) ncat=0 series=["'Target' n=601 min=20.0 max=50.0 first=[20.0, 20.0] last=[50.0, 50.0]", "'SS-MPC + QP' n=601 min=0.0 max=50.0 first=[0.0, 0.0823808] last=[50.0, 50.0]", "'GPC + clipping' n=601 min=0.0 max=50.0206 first=[0.0, 6.6083e-05] last=[50.0, 50.0]"]
+CHART title='Engine torque' type=XY_SCATTER_LINES_NO_MARKERS (75) ncat=0 series=["'120 N·m limit' n=601 min=120.0 max=120.0 first=[120.0, 120.0] last=[120.0, 120.0]", "'SS-MPC + QP' n=601 min=45.4595 max=120.0 first=[120.0, 120.0] last=[113.649, 113.649]", "'GPC + clipping' n=601 min=0.0305674 max=120.0 first=[0.0305674, 0.527447] last=[113.649, 113.649]"]
+TEXT: Both reach 50 rad/s in ≈ 9 s – holding it already takes 114 of the 120 N·m. The QP adds no overshoot and a guarantee; clipping just cuts the command.
+TEXT: 9
+
+=== SHORT S10 ===
+TEXT: Disturbances: only GPC returns exactly to target
+CHART title='DC motor loses 1 V at t = 0.5 s' type=XY_SCATTER_LINES_NO_MARKERS (75) ncat=0 series=["'Target' n=35 min=100.0 max=100.0 first=[100.0, 100.0] last=[100.0, 100.0]", "'SS-MPC' n=35 min=99.4404 max=100.0 first=[100.0, 100.0] last=[99.4916, 99.4916]", "'GPC' n=35 min=99.0724 max=100.112 first=[100.1, 100.014] last=[100.0, 100.0]"]
+CHART title='Engine loses 10 N·m at t = 7.5 s' type=XY_SCATTER_LINES_NO_MARKERS (75) ncat=0 series=["'Target' n=496 min=20.0 max=20.0 first=[20.0, 20.0] last=[20.0, 20.0]", "'SS-MPC' n=496 min=19.5407 max=20.0007 first=[19.9989, 19.9987] last=[19.5409, 19.5409]", "'GPC' n=496 min=19.785 max=20.0164 first=[20.0002, 19.9998] last=[20.0, 20.0]"]
+TEXT: Lasting error – SS-MPC: 0.51 rad/s (motor), 0.46 rad/s (drivetrain). GPC: 0. GPC’s built-in integral action keeps correcting until the error is gone. Same result with a wrong model.
+TEXT: 10
+
+=== SHORT S11 ===
+TEXT: Smoothness and computing cost
+CHART title='Biggest torque jump per step [N·m] (drivetrain, log scale)' type=COLUMN_CLUSTERED (51) ncat=4 series=["'value' n=4 min=4.6 max=653.4 first=[653.4, 74.5] last=[6.8, 4.6]"]
+CHART title='Computing time per step [µs] (log scale)' type=COLUMN_CLUSTERED (51) ncat=3 series=["'value' n=3 min=0.6 max=1700.0 first=[0.6, 1700.0] last=[1700.0, 1.3]"]
+TEXT: GPC is the smoothest: it penalises changes in torque. (Theme asks ≤ 2.5 N·m – not yet met by any.)
+TEXT: The QP takes ~2 ms instead of ~1 µs – still well within the 10 ms step.
+TEXT: 11
+
+=== SHORT S12 ===
+TEXT: Scorecard
+TABLE:
+  |  | SS-MPC | SS-MPC + QP | GPC
+  | Fast response | ✓ | ✓ | ✓
+  | Guaranteed to respect the actuator limit | ✗ | ✓ | only by clipping
+  | Zero lasting error under disturbances | ✗ | ✗ | ✓
+  | Smooth commands | ✗ | partly | ✓
+  | Light computation | ✓ | ~1–2 ms | ✓
+  | Needs only the measured output | ✗ | ✗ | ✓
+TEXT: Bottom line: performance is similar – choose state-space MPC + QP when limits must be guaranteed, GPC when robustness and simplicity matter most.
+TEXT: 12
+
+=== SHORT S13 ===
+TEXT: Conclusions and next steps
+TEXT: 1
+TEXT: Both methods were built from scratch and checked against the course results.
+TEXT: 2
+TEXT: Limits matter: unconstrained controllers ask for several times the available voltage or torque.
+TEXT: 3
+TEXT: Tuning matters: the same method went from “barely reacting” to on target in 1.8 s.
+TEXT: 4
+TEXT: No universal winner: guaranteed limits (state-space + QP) vs built-in robustness (GPC).
+TEXT: Next steps
+TEXT: Give state-space MPC integral action (zero lasting error)
+      Add the torque-change limit (≤ 2.5 N·m per step)
+      Teach GPC the limits (constrained GPC)
+      Estimate the internal states from the speed only
+TEXT: 13
+
+=== SHORT S14 ===
+TEXT: Thank you
+TEXT: Questions and discussion
+TEXT: Gavril Emil-Constantin · Minea Eduard-Constantin
+TEXT: Technical details (equations, tuning sweeps, full tables) are in our backup slides.

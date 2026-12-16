@@ -1,0 +1,10 @@
+﻿title slide: repository line added
+slide 6: removed 4 old text boxes
+slide 6: code panels added
+LLM slide: debugging -> refactoring
+LLM slide: deck bullet -> PPT generation
+LLM slide: scratch paths added to the bottom card
+UML slide inserted at position 7
+slide-number placeholder copied onto the UML slide
+saved C:\Users\emilg\OneDrive\Pictures\ONEDRIVE_BACKUP\MLRC\MCP\mlrc_mpc\_scratch\deckcheck\deck_v5.pptx  slides = 17
+package check: entries=117 duplicates=none slide parts=17

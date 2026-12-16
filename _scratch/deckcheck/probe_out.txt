@@ -1,0 +1,28 @@
+﻿--- GPC rho variants, lambda sweep (deck: 0.37 0.53 0.63 0.78 0.90) ---
+  lam = 0.01    rho: AD R D+|z^-(d)|=2.229  +d+1=330308499568805.875  +d+2=2.169   AR+|z^-(d)=1.662  +d+1=1.713   noflip=0.368
+  lam = 0.1     rho: AD R D+|z^-(d)|=2.101  +d+1=4.093  +d+2=2.017   AR+|z^-(d)=1.570  +d+1=1.598   noflip=0.530
+  lam = 0.8     rho: AD R D+|z^-(d)|=1.957  +d+1=2551124698328080.000  +d+2=1.872   AR+|z^-(d)=1.679  +d+1=1.502   noflip=0.626
+  lam = 5       rho: AD R D+|z^-(d)|=2.999  +d+1=10329112483642716.000  +d+2=2.079   AR+|z^-(d)=2.273  +d+1=1.712   noflip=0.779
+  lam = 20      rho: AD R D+|z^-(d)|=6.943  +d+1=1.867  +d+2=3.033   AR+|z^-(d)=4.314  +d+1=2.637   noflip=0.904
+--- GPC rho variants, hp sweep (deck: 0.750 0.626 0.615 0.604 0.604) ---
+  hp  = 2       rho: AD R D+|z^-(d)|=2.177  +d+1=7935723924659542.000  +d+2=2.032   AR+|z^-(d)=1.802  +d+1=1.547   noflip=0.750
+  hp  = 3       rho: AD R D+|z^-(d)|=1.957  +d+1=2551124698328080.000  +d+2=1.872   AR+|z^-(d)=1.679  +d+1=1.502   noflip=0.626
+  hp  = 5       rho: AD R D+|z^-(d)|=1.953  +d+1=2.774  +d+2=1.867   AR+|z^-(d)=1.666  +d+1=1.503   noflip=0.615
+  hp  = 10      rho: AD R D+|z^-(d)|=1.947  +d+1=2.769  +d+2=1.862   AR+|z^-(d)=1.655  +d+1=1.503   noflip=0.604
+  hp  = 20      rho: AD R D+|z^-(d)|=1.947  +d+1=2.769  +d+2=1.861   AR+|z^-(d)=1.655  +d+1=1.503   noflip=0.604
+--- S25 lab, combined J*1.3 & R*1.2 (deck cells 0.153 and 0.305) ---
+  plant J*1.3 R*1.2   eig = [0.5248 0.9688]
+  V1 nominal controller + perturbed plant + dist(-1V @0.5 s) : offset = 0.8127
+  V2 nominal controller + perturbed plant, NO dist (100->200) : offset = 0.3051
+  mismatch ONLY, no dist: J*1.3 -> 0.0000   R*1.2 -> 0.3051   J*1.3&R*1.2 -> 0.3051
+  dist ONLY, nominal plant (reference)                         : offset = 0.5084
+  single factors, dist: J*1.3 -> 0.5084   R*1.2 -> 0.8127
+  single factors, NO dist: J*1.3 -> 0.0000   R*1.2 -> 0.3051
+--- S25 project, combined mv*1.25 & kf*0.8 (deck cells 0.002 and 0.005) ---
+  V1 retuned controller + perturbed plant + dist(-10 Nm @7.5 s, ref 20) : offset = 0.4612
+  V2 retuned controller + perturbed plant, NO dist (ref 20)             : offset = 0.0021
+  V3 retuned controller + perturbed plant, NO dist, ref 20->50 (30 s)   : offset = 0.0053
+  single factors + dist: mv*1.25 -> 0.4591   kf*0.80 -> 0.4612
+  single factors, NO dist, ref 20: mv*1.25 -> 0.0000   kf*0.80 -> 0.0021
+
+Done.

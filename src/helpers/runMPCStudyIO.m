@@ -1,9 +1,12 @@
-function results = runMPCStudyIO(Ts, sim_T, jsonFile, referenceMode, hp, lambda)
+function results = runMPCStudyIO(Ts, sim_T, jsonFile, referenceMode, hp, lambda, saturate)
 %RUNMPCSTUDYIO Predictive control based on the input-output model
 % (Laboratory_IO). Unconstrained, analytical solution (slides 18-19).
 %
-% results = runMPCStudyIO(Ts, sim_T, jsonFile, referenceMode, hp, lambda)
+% results = runMPCStudyIO(Ts, sim_T, jsonFile, referenceMode, hp, lambda, saturate)
 %   hp, lambda - optional, default values are read from the JSON file
+%   saturate   - optional; when [] the value comes from cfg.ioMPC.saturation
+%                (default true). Pass false for the pure unconstrained GPC law,
+%                true to apply the JSON actuator limits inside the recursion.
 
     if nargin < 1 || isempty(Ts)
         Ts = 0.02;
@@ -83,8 +86,35 @@ function results = runMPCStudyIO(Ts, sim_T, jsonFile, referenceMode, hp, lambda)
     refSchedule = resolveJsonSSModel(refRaw, phys, Ts);
 
     %% Closed-loop simulation
+    % cfg.ioMPC.saturation (default true) applies the actuator limits INSIDE the
+    % RST recursion, so the controller sees the command it really applies.
+    % Set it to false in the JSON to show the pure unconstrained I/O law.
+    if nargin < 7 || isempty(saturate)
+        saturate = true;                       % default: apply the JSON limits
+        if isfield(cfg.ioMPC, 'saturation') && ~isempty(cfg.ioMPC.saturation)
+            saturate = logical(cfg.ioMPC.saturation);
+        end
+    else
+        saturate = logical(saturate);
+    end
+    uMin = [];  uMax = [];
+    if saturate && isfield(cfg.constraints, 'u_min') && isfield(cfg.constraints, 'u_max')
+        uMin = cfg.constraints.u_min;
+        uMax = cfg.constraints.u_max;
+    end
+    uLab = [];  yLab = [];
+    if isfield(cfg, 'plotLabels')
+        if isfield(cfg.plotLabels, 'u'), uLab = cfg.plotLabels.u; end
+        if isfield(cfg.plotLabels, 'y'), yLab = cfg.plotLabels.y; end
+    end
+    if isempty(uMin)
+        fprintf('Actuator limits applied in the loop: no (unconstrained I/O law)\n');
+    else
+        fprintf('Actuator limits applied in the loop: [%g, %g]\n', uMin, uMax);
+    end
+
     [uHist, yHist, wHist, t] = simulateAndPlotMPC_IO( ...
-        A, B, d, R, S, T, D, refSchedule, sim_T, Ts);
+        A, B, d, R, S, T, D, refSchedule, sim_T, Ts, uMin, uMax, uLab, yLab);
 
     results = struct();
     results.cfg = cfg;
@@ -93,6 +123,8 @@ function results = runMPCStudyIO(Ts, sim_T, jsonFile, referenceMode, hp, lambda)
     results.A = A;  results.B = B;  results.C = C;  results.D = D;
     results.d = d;  results.hi = hi; results.hp = hp; results.hc = hc;
     results.lambda = lambda;
+    results.saturation = saturate;
+    results.uMin = uMin;  results.uMax = uMax;
     results.E = dio.E;  results.F = dio.F;  results.G = dio.G;  results.H = dio.H;
     results.gamma = gam;
     results.R = R;  results.S = S;  results.T = T;

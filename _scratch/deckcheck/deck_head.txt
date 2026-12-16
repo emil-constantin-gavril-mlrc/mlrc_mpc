@@ -1,0 +1,197 @@
+=== SLIDE 01 ===
+  [lvl0] Predictive Control of a DC Motor and a Vehicle Drivetrain
+  [lvl0] State-space MPC vs input–output MPC (GPC): which one, and when?
+  [lvl0] Gavril Emil-Constantin  ·  Minea Eduard-Constantin
+  [lvl0] Gheorghe Asachi Technical University of Iași · Faculty of Automatic Control and Computer Engineering
+  [lvl0] Master programme Machine Learning, Robotics and Control · Year II · Modelling and Predictive Control
+  [lvl0] Coordinator: Assoc. prof. dr. eng. Anca Maxim  ·  Iași, December 2026
+  [NOTES] SPEAKER: Minea Eduard-Constantin   ·   ~24 s |  | Good morning. We are Minea Eduard-Constantin and Gavril Emil-Constantin. Our work is about predictive control: we built two kinds of predictive controllers, for two different machines, and compared them. The question we want to answer is simple – which one should you use, and when?
+=== SLIDE 02 ===
+  [lvl0] Predictive control in one picture
+  [lvl0] 1
+  [lvl0] Predict
+  [lvl0] A model forecasts how the machine will respond in the next moments.
+  [lvl0] 2
+  [lvl0] Plan
+  [lvl0] Pick the best sequence of commands: reach the target without overusing the actuator.
+  [lvl0] 3
+  [lvl0] Act
+  [lvl0] Apply only the first command of the plan.
+  [lvl0] 4
+  [lvl0] Repeat
+  [lvl0] Measure again and re-plan at the next sample (every 10–20 ms).
+  [lvl0] Like a driver: you look a few hundred metres ahead, plan how to brake and steer, act a little – and keep re-planning as the road unfolds. The only question is which model the controller uses to look ahead.
+  [NOTES] SPEAKER: Minea Eduard-Constantin   ·   ~43 s |  | First, what is predictive control? It works like a good driver. The controller has a model of the machine, so it can predict how the machine will respond in the next moments. Using that prediction, it plans the best sequence of commands – reach the target, but without overusing the actuator. Then it applies only the first command, measures again, and re-plans. This happens every ten to twenty milliseconds. |  | The only real difference between the methods we compare is which model they use to look ahead.
+=== SLIDE 03 ===
+  [lvl0] Two ways to look ahead
+  [lvl0] State-space MPC
+  [lvl0] Inside view: tracks the machine’s internal quantities (current, speeds, shaft twist).
+  [lvl0] Plans directly with physical limits → the QP version guarantees them
+  [lvl0] Needs every internal quantity measured or estimated
+  [lvl0] Hits the target exactly only if the model is exact
+  [lvl0] GPC (input–output MPC)
+  [lvl0] Outside view: uses only the command history and the measured output.
+  [lvl0] Built-in integral action → no lasting error
+  [lvl0] Smooth commands: it penalises changes, not levels
+  [lvl0] Its standard form does not know the limits
+  [lvl0] GPC = Generalized Predictive Control (Clarke et al., 1987). We built both versions for two machines, plus a state-space version that solves an optimisation (QP) at every step to respect the limits.
+  [NOTES] SPEAKER: Minea Eduard-Constantin   ·   ~64 s |  | There are two ways to build that model. |  | The state-space approach has an inside view: it tracks the internal quantities of the machine, like current, speeds or the twist of a shaft. Its big advantage is that it can plan directly with the physical limits – the version that solves an optimisation at every step, called QP, guarantees them. The downside: it needs all those internal quantities, and it hits the target exactly only if the model is exact. |  | The second approach is GPC – Generalized Predictive Control. It has an outside view: it only uses the history of commands and measured outputs. It has built-in integral action, so it never keeps a lasting error, and it produces smooth commands. But in its standard form it does not know about the limits.
+=== SLIDE 04 ===
+  [lvl0] Two test machines
+  [lvl0] Laboratory
+  [lvl0] DC motor
+  [lvl0] We command
+  [lvl0] armature voltage
+  [lvl0] We control
+  [lvl0] rotor speed
+  [lvl0] Hard limit
+  [lvl0] ±15 V
+  [lvl0] Challenge
+  [lvl0] Very fast and easy to move – which tempts the controller to ask for far more voltage than exists.
+  [lvl0] Project
+  [lvl0] Vehicle drivetrain
+  [lvl0] We command
+  [lvl0] engine torque
+  [lvl0] We control
+  [lvl0] wheel speed
+  [lvl0] Hard limit
+  [lvl0] 0 – 120 N·m
+  [lvl0] Challenge
+  [lvl0] A springy shaft that oscillates (2.4 Hz) and a heavy, slow vehicle (≈ 4 s). Holding 50 rad/s already needs 114 N·m.
+  [NOTES] SPEAKER: Minea Eduard-Constantin   ·   ~51 s |  | We tested both on two machines. |  | In the lab, a DC motor: we command the voltage, we control the speed, and the voltage is limited to fifteen volts. It is very fast and easy to move – which tempts a controller to ask for far more voltage than exists. |  | In the project, a vehicle drivetrain: we command the engine torque and control the wheel speed, with the engine limited to one hundred twenty newton-metres. This one is harder: the shaft is springy and oscillates, the car is heavy and slow, and just holding fifty radians per second already needs one hundred fourteen newton-metres.
+=== SLIDE 05 ===
+  [lvl0] What we found, in one slide
+  [lvl0] 200 V vs 15 V
+  [lvl0] Limits must be built in
+  [lvl0] Without them, the motor controller asks for 13× the available voltage. The QP version stays inside.
+  [lvl0] 0 error
+  [lvl0] GPC shrugs off disturbances
+  [lvl0] It always returns exactly to the target; state-space MPC keeps a small lasting error.
+  [lvl0] 1.8 s vs 2.4 s
+  [lvl0] Same look-ahead, similar speed
+  [lvl0] On the drivetrain both methods reach the target in about two seconds.
+  [lvl0] µs vs ms
+  [lvl0] Guarantees cost computation
+  [lvl0] Solving the QP takes ~1000× longer than the simple control laws – still fast enough.
+  [NOTES] SPEAKER: Minea Eduard-Constantin   ·   ~41 s |  | Here are our four findings. |  | One: limits must be built in. Without them, the motor controller asks for two hundred volts where only fifteen exist. |  | Two: GPC shrugs off disturbances – it always returns exactly to the target. |  | Three: with the same look-ahead, both methods are similarly fast – about two seconds on the drivetrain. |  | Four: guarantees cost computation – the QP is about a thousand times slower, but still fast enough. |  | Let me show you the evidence, starting with the motor.
+=== SLIDE 06 ===
+  [lvl0] DC motor: without limits, it asks for 200 V
+  [CHART title='Rotor speed']
+    SER 'Target' : [100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, '...(101)', 200.0, 200.0, 200.0, 200.0, 200.0, 200.0]
+    SER 'SS-MPC' : [0.0, 66.4612, 110.087, 99.7482, 99.6018, 100.079, 100.004, 99.9959, 100.001, 100.0, 100.0, 100.0, '...(101)', 200.0, 200.0, 200.0, 200.0, 200.0, 200.0]
+    SER 'SS-MPC + QP' : [0.0, 5.06791, 17.0942, 32.8287, 50.3681, 68.6049, 86.9008, 98.8093, 100.776, 99.9199, 99.9797, 100.007, '...(101)', 200.0, 200.0, 200.0, 200.0, 200.0, 200.0]
+    SER 'GPC' : [0.0, 7.06048, 29.1879, 61.3161, 89.2224, 104.033, 107.108, 104.382, 100.946, 99.0755, 98.8127, 99.3245, '...(101)', 200.0, 200.0, 200.0, 200.0, 200.0, 200.0]
+    SER 'GPC + clipping' : [0.0, 5.06791, 17.0942, 32.8287, 50.3681, 68.6049, 85.4174, 97.1927, 102.402, 102.878, 101.451, 100.094, '...(101)', 200.0, 200.0, 200.0, 200.0, 200.0, 200.0]
+  [CHART title='Voltage (SS-MPC off the chart: 200 V)']
+    SER '+15 V limit' : [15.0, 15.0, 15.0, 15.0, 15.0, 15.0, 15.0, 15.0, 15.0, 15.0, 15.0, 15.0, '...(101)', 15.0, 15.0, 15.0, 15.0, 15.0, 15.0]
+    SER '−15 V limit' : [-15.0, -15.0, -15.0, -15.0, -15.0, -15.0, -15.0, -15.0, -15.0, -15.0, -15.0, -15.0, '...(101)', -15.0, -15.0, -15.0, -15.0, -15.0, -15.0]
+    SER 'SS-MPC + QP' : [15.0, 15.0, 15.0, 15.0, 15.0, 15.0, -3.01036, -6.22635, 4.80145, 3.06336, 2.87724, 2.98495, '...(101)', 5.94532, 5.94532, 5.94532, 5.94532, 5.94532, 5.94532]
+    SER 'GPC' : [20.8976, 36.7995, 29.2758, 8.03162, -4.59389, -6.20095, -2.26624, 1.92971, 4.09117, 4.34604, 3.72662, 3.08938, '...(101)', 5.94532, 5.94532, 5.94532, 5.94532, 5.94532, 5.94532]
+    SER 'GPC + clipping' : [15.0, 15.0, 15.0, 15.0, 15.0, 10.6096, 2.62334, -1.15207, -0.781169, 1.2132, 2.87373, 3.5627, '...(101)', 5.94532, 5.94532, 5.94532, 5.94532, 5.94532, 5.94532]
+  [lvl0] SS-MPC
+  [lvl0] 200 V
+  [lvl0] fastest, but impossible
+  [lvl0] GPC
+  [lvl0] 40 V
+  [lvl0] gentler, still too much
+  [lvl0] SS-MPC + QP
+  [lvl0] 15 V
+  [lvl0] on target in 0.14 s
+  [lvl0] GPC + clipping
+  [lvl0] 15 V
+  [lvl0] on target in 0.20 s
+  [NOTES] SPEAKER: Minea Eduard-Constantin   ·   ~45 s |  | Here the motor must go to one hundred, then two hundred radians per second. |  | The unconstrained state-space controller, in teal, is the fastest – but it needs two hundred volts, which doesn't even fit on the right-hand chart. GPC, in orange, is gentler but still needs forty. Both versions that respect the limit – the QP in dark blue and GPC with clipping in yellow – stay inside fifteen volts and still reach the target in about a fifth of a second. |  | Gavril will now take you to the drivetrain.
+=== SLIDE 07 ===
+  [lvl0] Drivetrain: the right tuning makes all the difference
+  [CHART title='']
+    SER 'Target' : [20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, '...(601)', 50.0, 50.0, 50.0, 50.0, 50.0, 50.0]
+    SER 'Original tuning' : [0.0, 0.031208, 0.188231, 0.501459, 0.915637, 1.32738, 1.64376, 1.82943, 1.91898, 1.99186, 2.12652, 2.35987, '...(601)', 49.1854, 49.1953, 49.2051, 49.2148, 49.2244, 49.2339]
+    SER 'Re-tuned' : [0.0, 0.290594, 1.68294, 4.29344, 7.48022, 10.2983, 12.0441, 12.595, 12.3967, 12.1569, 12.4475, 13.4335, '...(601)', 50.0, 50.0, 50.0, 50.0, 50.0, 50.0]
+  [lvl0] Original tuning
+  [lvl0] It weighted only the shaft twist, so the controller barely reacted – the car still was not at speed after 15 s.
+  [lvl0] Re-tuned
+  [lvl0] Weight on the wheel speed and a 1-second look-ahead: on target in 1.8 s.
+  [NOTES] SPEAKER: Gavril Emil-Constantin   ·   ~36 s |  | Thank you. On the drivetrain we first learned a lesson about tuning. |  | Our original settings, in purple, focused only on the twist of the shaft. The controller barely reacted, and after fifteen seconds the car still was not at the target speed. Once we told the controller to care about the wheel speed, and to look one second ahead, the same method, in teal, reached the target in under two seconds.
+=== SLIDE 08 ===
+  [lvl0] Drivetrain: same look-ahead, similar speed
+  [CHART title='Wheel speed']
+    SER 'Target' : [20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, '...(601)', 50.0, 50.0, 50.0, 50.0, 50.0, 50.0]
+    SER 'SS-MPC' : [0.0, 0.290594, 1.68294, 4.29344, 7.48022, 10.2983, 12.0441, 12.595, 12.3967, 12.1569, 12.4475, 13.4335, '...(601)', 50.0, 50.0, 50.0, 50.0, 50.0, 50.0]
+    SER 'GPC' : [0.0, 6.6e-05, 0.000998, 0.005185, 0.017051, 0.044179, 0.09931, 0.201623, 0.374956, 0.641962, 1.01612, 1.49602, '...(601)', 50.0, 50.0, 50.0, 50.0, 50.0, 50.0]
+  [CHART title='Engine torque after the second step']
+    SER '120 N·m limit' : [120.0, 120.0, 120.0, 120.0, 120.0, 120.0, 120.0, 120.0, 120.0, 120.0, 120.0, 120.0, '...(501)', 120.0, 120.0, 120.0, 120.0, 120.0, 120.0]
+    SER 'SS-MPC' : [45.4596, 45.4596, 45.4596, 45.4596, 45.4596, 45.4596, 45.4596, 45.4596, 45.4596, 45.4596, 45.4596, 45.4596, '...(501)', 113.706, 113.703, 113.7, 113.696, 113.691, 113.686]
+    SER 'GPC' : [45.4596, 45.4596, 45.4596, 45.4596, 45.4596, 45.4596, 45.4596, 45.4596, 45.4596, 45.4596, 45.4596, 45.4596, '...(501)', 113.756, 113.752, 113.748, 113.744, 113.74, 113.736]
+  [lvl0] Time to target
+  [lvl0] 1.8 s  vs  2.4 s
+  [lvl0] Overshoot
+  [lvl0] 0 %  vs  3 %
+  [lvl0] Peak torque
+  [lvl0] 699 N·m  vs  410 N·m
+  [NOTES] SPEAKER: Gavril Emil-Constantin   ·   ~35 s |  | Now both methods with the same one-second look-ahead. |  | State-space MPC reaches the target in one point eight seconds, GPC in two point four, with a small overshoot. The difference is in how they use the engine: state-space MPC starts with a sharp spike of seven hundred newton-metres, while GPC raises the torque smoothly. But both are far above the one-hundred-twenty limit, so on this machine, limits are not optional.
+=== SLIDE 09 ===
+  [lvl0] With the real engine limit, the engine is the bottleneck
+  [CHART title='Wheel speed (torque 0–120 N·m)']
+    SER 'Target' : [20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, '...(601)', 50.0, 50.0, 50.0, 50.0, 50.0, 50.0]
+    SER 'SS-MPC + QP' : [0.0, 0.082381, 0.496875, 1.3237, 2.41701, 3.5039, 4.33906, 4.82915, 5.06555, 5.25793, 5.61338, 6.22936, '...(601)', 50.0, 50.0, 50.0, 50.0, 50.0, 50.0]
+    SER 'GPC + clipping' : [0.0, 6.6e-05, 0.000998, 0.005185, 0.017051, 0.044179, 0.09931, 0.201623, 0.374956, 0.641962, 1.01612, 1.49602, '...(601)', 50.0, 50.0, 50.0, 50.0, 50.0, 50.0]
+  [CHART title='Engine torque']
+    SER '120 N·m limit' : [120.0, 120.0, 120.0, 120.0, 120.0, 120.0, 120.0, 120.0, 120.0, 120.0, 120.0, 120.0, '...(601)', 120.0, 120.0, 120.0, 120.0, 120.0, 120.0]
+    SER 'SS-MPC + QP' : [120.0, 120.0, 120.0, 120.0, 120.0, 120.0, 120.0, 120.0, 120.0, 120.0, 120.0, 120.0, '...(601)', 113.649, 113.649, 113.649, 113.649, 113.649, 113.649]
+    SER 'GPC + clipping' : [0.030567, 0.527447, 1.50613, 3.3235, 6.86191, 13.1424, 22.7836, 35.6069, 50.634, 66.5263, 82.2577, 97.6585, '...(601)', 113.649, 113.649, 113.649, 113.649, 113.649, 113.649]
+  [lvl0] Both reach 50 rad/s in ≈ 9 s – holding it already takes 114 of the 120 N·m. The QP adds no overshoot and a guarantee; clipping just cuts the command.
+  [NOTES] SPEAKER: Gavril Emil-Constantin   ·   ~38 s |  | So we applied the real engine limit. |  | Now the QP version and GPC with clipping behave almost the same. Both need about nine seconds to reach fifty radians per second – and that is not the controller's fault: holding that speed already takes one hundred fourteen of the one hundred twenty newton-metres, so there is very little left to accelerate. The QP has no overshoot and, more importantly, a guarantee; clipping just cuts the command.
+=== SLIDE 10 ===
+  [lvl0] Disturbances: only GPC returns exactly to target
+  [CHART title='DC motor loses 1 V at t = 0.5 s']
+    SER 'Target' : [100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0]
+    SER 'SS-MPC' : [100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 99.6621, 99.4404, 99.4929, 99.4937, 99.4912, 99.4916, 99.4917, 99.4916, 99.4916, 99.4916, 99.4916, 99.4916, 99.4916, 99.4916, 99.4916, 99.4916, 99.4916, 99.4916, 99.4916, 99.4916, 99.4916, 99.4916, 99.4916, 99.4916]
+    SER 'GPC' : [100.1, 100.014, 99.9733, 99.9712, 99.9854, 99.9986, 100.004, 100.004, 100.002, 100.0, 99.9993, 99.6614, 99.1538, 99.0724, 99.4072, 99.8053, 100.048, 100.112, 100.077, 100.022, 99.989, 99.9815, 99.9882, 99.9969, 100.002, 100.003, 100.002, 100.0, 99.9997, 99.9995, 99.9997, 100.0, 100.0, 100.0, 100.0]
+  [CHART title='Engine loses 10 N·m at t = 7.5 s']
+    SER 'Target' : [20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, '...(496)', 20.0, 20.0, 20.0, 20.0, 20.0, 20.0]
+    SER 'SS-MPC' : [19.9989, 19.9987, 19.9987, 19.9988, 19.999, 19.9993, 19.9995, 19.9998, 20.0001, 20.0004, 20.0006, 20.0007, '...(496)', 19.5409, 19.5409, 19.5409, 19.5409, 19.5409, 19.5409]
+    SER 'GPC' : [20.0002, 19.9998, 19.9996, 19.9995, 19.9995, 19.9995, 19.9997, 20.0, 20.0003, 20.0006, 20.0009, 20.0011, '...(496)', 20.0, 20.0, 20.0, 20.0, 20.0, 20.0]
+  [lvl0] Lasting error – SS-MPC: 0.51 rad/s (motor), 0.46 rad/s (drivetrain).  GPC: 0. GPC’s built-in integral action keeps correcting until the error is gone. Same result with a wrong model.
+  [NOTES] SPEAKER: Gavril Emil-Constantin   ·   ~39 s |  | This is the clearest difference between the two methods. We suddenly took away one volt from the motor, and ten newton-metres from the engine. |  | GPC, in orange, dips and comes back exactly to the target. State-space MPC, in teal, settles slightly below – about half a radian per second, on both machines. That is because GPC has integral action built in: it keeps correcting until the error is zero. We saw the same when the model parameters were wrong.
+=== SLIDE 11 ===
+  [lvl0] Smoothness and computing cost
+  [CHART title='Biggest torque jump per step [N·m] (drivetrain, log scale)']
+    SER 'value' : [653.4, 74.5, 6.8, 4.6]
+  [CHART title='Computing time per step [µs] (log scale)']
+    SER 'value' : [0.6, 1700.0, 1.3]
+  [lvl0] GPC is the smoothest: it penalises changes in torque. (Theme asks ≤ 2.5 N·m – not yet met by any.)
+  [lvl0] The QP takes ~2 ms instead of ~1 µs – still well within the 10 ms step.
+  [NOTES] SPEAKER: Gavril Emil-Constantin   ·   ~44 s |  | Two practical aspects. |  | On the left, the biggest torque jump in one step – note the logarithmic scale. GPC is by far the smoothest, because it penalises changes in torque. The project also asks for a maximum change of two and a half newton-metres per step, which no controller meets yet – that is on our list. |  | On the right, computing time. The simple laws take about a microsecond; the QP takes about two milliseconds. That is a thousand times more, but still well within the ten-millisecond step.
+=== SLIDE 12 ===
+  [lvl0] Scorecard
+  [TBL]  | SS-MPC | SS-MPC + QP | GPC
+  [TBL] Fast response | ✓ | ✓ | ✓
+  [TBL] Guaranteed to respect the actuator limit | ✗ | ✓ | only by clipping
+  [TBL] Zero lasting error under disturbances | ✗ | ✗ | ✓
+  [TBL] Smooth commands | ✗ | partly | ✓
+  [TBL] Light computation | ✓ | ~1–2 ms | ✓
+  [TBL] Needs only the measured output | ✗ | ✗ | ✓
+  [lvl0] Bottom line: performance is similar – choose state-space MPC + QP when limits must be guaranteed, GPC when robustness and simplicity matter most.
+  [NOTES] SPEAKER: Gavril Emil-Constantin   ·   ~31 s |  | Putting it all together. |  | All three are fast. Only the QP version guarantees the actuator limit. Only GPC has zero lasting error, gives the smoothest commands and needs only the measured output. |  | So the bottom line: performance is similar. Choose state-space MPC with QP when the limits must be guaranteed; choose GPC when robustness and simplicity matter most. Minea will conclude.
+=== SLIDE 13 ===
+  [lvl0] Conclusions and next steps
+  [lvl0] 1
+  [lvl0] Both methods were built from scratch and checked against the course results.
+  [lvl0] 2
+  [lvl0] Limits matter: unconstrained controllers ask for several times the available voltage or torque.
+  [lvl0] 3
+  [lvl0] Tuning matters: the same method went from “barely reacting” to on target in 1.8 s.
+  [lvl0] 4
+  [lvl0] No universal winner: guaranteed limits (state-space + QP) vs built-in robustness (GPC).
+  [lvl0] Next steps
+  [lvl0] Give state-space MPC integral action (zero lasting error)
+  [lvl0] Add the torque-change limit (≤ 2.5 N·m per step)
+  [lvl0] Teach GPC the limits (constrained GPC)
+  [lvl0] Estimate the internal states from the speed only
+  [NOTES] SPEAKER: Minea Eduard-Constantin   ·   ~30 s |  | To conclude: we built both methods from scratch and checked them against the course results. We learned that limits matter, that tuning matters, and that there is no universal winner. |  | Next, we want to give the state-space controller integral action, add the torque-change limit, teach GPC about the limits, and estimate the internal states from the speed alone.
+=== SLIDE 14 ===
+  [lvl0] Thank you
+  [lvl0] Questions and discussion
+  [lvl0] Gavril Emil-Constantin  ·  Minea Eduard-Constantin
+  [lvl0] Technical details (equations, tuning sweeps, full tables) are in our backup slides.
+  [NOTES] SPEAKER: Minea Eduard-Constantin and Gavril Emil-Constantin   ·   ~14 s |  | Thank you for your attention. We are happy to take your questions – and we have a backup deck with all the technical details.

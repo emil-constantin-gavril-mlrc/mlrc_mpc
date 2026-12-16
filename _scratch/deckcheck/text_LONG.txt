@@ -1,0 +1,439 @@
+
+=== LONG S01 ===
+TEXT: Model Predictive Control of a DC Motor and a Vehicle Drivetrain
+TEXT: State-space MPC vs input–output MPC (GPC): design, implementation and comparison
+TEXT: Gavril Emil-Constantin · Minea Eduard-Constantin
+TEXT: Gheorghe Asachi Technical University of Iași · Faculty of Automatic Control and Computer Engineering
+      Master programme Machine Learning, Robotics and Control · Year II · Modelling and Predictive Control
+      Coordinator: Assoc. prof. dr. eng. Anca Maxim · Iași, December 2026
+
+=== LONG S02 ===
+TEXT: Three controllers × two plants
+TEXT: SS-MPC
+TEXT: State-space, unconstrained
+      explicit gain K = −G⁻¹F
+TEXT: SS-MPC + QP
+TEXT: State-space, constrained
+      quadprog at every sample
+TEXT: I/O-MPC (GPC)
+TEXT: CARIMA model, Diophantine
+      equations, RST control law
+TEXT: Laboratory
+TEXT: DC motor · Ts = 0.02 s
+      output: rotor speed ω
+TEXT: N = 3 · Q = P = diag(0, 10) · R = 0.2
+TEXT: same weights · |u| ≤ 15 V
+TEXT: hp = hc = 3 · λ = 0.8
+      D = 1 − z⁻¹
+TEXT: Project
+TEXT: Drivetrain · Ts = 0.01 s
+      output: wheel speed ωw
+TEXT: repo: N = 10, Q on θ only
+      re-tuned: N = 100, Q on ωw = 100
+TEXT: repo |u| ≤ 80 N·m
+      theme 0 ≤ Te ≤ 120 N·m
+TEXT: hp = hc = 100 · λ = 1
+      D = 1 − z⁻¹
+TEXT: Constraints are enforced only by the state-space controller; the I/O controller is analysed unconstrained and with plain actuator clipping.
+TEXT: 2
+
+=== LONG S03 ===
+TEXT: Key findings at a glance
+TEXT: 200 V → 15 V
+TEXT: Constraints work
+TEXT: The QP keeps the DC-motor voltage inside ±15 V; the unconstrained SS-MPC asks for 200 V on a reference step.
+TEXT: 0 offset
+TEXT: GPC is offset-free
+TEXT: D = 1 − z⁻¹ gives S(1) = T(1): no steady-state error under input disturbances, while SS-MPC keeps 0.51 rad/s (lab) and 0.46 rad/s (project).
+TEXT: 1.81 s vs 2.41 s
+TEXT: Same horizon, similar speed
+TEXT: Drivetrain settling of re-tuned SS-MPC vs GPC with a 1 s horizon; SS-MPC has less overshoot but a larger torque peak.
+TEXT: ≈ 1000×
+TEXT: QP costs time
+TEXT: A QP step takes 0.99–1.73 ms in MATLAB; the explicit gain and the RST law need only a few µs.
+TEXT: 3
+
+=== LONG S04 ===
+TEXT: 1
+TEXT: Plants and models
+TEXT: DC motor (laboratory) and two-mass drivetrain (project) · state-space and I/O routes
+TEXT: 4
+
+=== LONG S05 ===
+TEXT: Laboratory plant: armature-controlled DC motor
+TEXT: Model
+TEXT: L dia/dt = ea − R ia − Kb ω
+      J dω/dt = K ia − B ω (Tl = 0)
+      x = [ia ω]T, u = ea, y = ω
+TEXT: I/O route (ZOH, Ts = 0.02 s, d = 0)
+TEXT: A(z-1) = 1 − 1.5463 z-1 + 0.5646 z-2
+      B(z-1) = 0.3379 + 0.2793 z-1
+TEXT: R = 4.67 Ω · L = 0.17 H · K = Kb = 0.0147 · B = 4.73·10⁻⁵ · J = 4.26·10⁻⁵
+TEXT: Constraints: −15 ≤ ea ≤ 15 V, −500 ≤ ω ≤ 500 rad/s
+TEXT: -26.3 / -2.30
+TEXT: continuous poles [s⁻¹] – fast electrical, slow mechanical
+TEXT: 33.6
+TEXT: DC gain [rad/s per V]
+TEXT: 2 / 2
+TEXT: rank ctrb(Ad,Bd) / rank obsv(Ad,Cd)
+TEXT: 5.95 V
+TEXT: steady-state voltage u∞ for ω = 200 rad/s
+TEXT: Implication for MPC
+TEXT: The fast current pole (≈ 38 ms) lets the controller move ω within a few samples – but only by applying voltages far above the ±15 V limit.
+TEXT: 5
+
+=== LONG S06 ===
+TEXT: Project plant: two-mass vehicle drivetrain
+TEXT: Model (engaged clutch, linear air drag)
+TEXT: Jeg ω̇e = Te − be ωe − Tf / itot
+      Tf = bf(ωe/itot − ωw) + kf θ
+      Jv ω̇w = Tf − ba ωw
+      x = [ωe ωw θ]T, θ = ∫(ωe/itot − ωw), u = Te, y = ωw
+TEXT: Jeg = Je + Jg / itot² · Jv = Jw + mv rw² · itot = ig if = 13.85
+TEXT: I/O route: third-order A(z⁻¹), three-coefficient B(z⁻¹), d = 0 (Ts = 0.01 s)
+TEXT: Theme constraints: 0 ≤ Te ≤ 120 N·m, |ΔTe| ≤ 2.5 N·m, 62.8 ≤ ωe ≤ 523.6, 0 ≤ ωw ≤ 247.1 rad/s
+TEXT: -1.09 ± 15.1j
+TEXT: torsional (shuffle) poles [s⁻¹]
+TEXT: 2.41 Hz
+TEXT: shuffle mode · damping ζ = 0.072
+TEXT: -0.246
+TEXT: slow vehicle pole [s⁻¹] (τ ≈ 4 s)
+TEXT: 113.6 N·m
+TEXT: u∞ for ωw = 50 rad/s (repo bound: 80)
+TEXT: Implication for MPC
+TEXT: A lightly damped resonance on top of a 4 s time constant: short horizons see almost nothing of the slow dynamics, and steady torque already uses most of the actuator range.
+TEXT: 6
+
+=== LONG S07 ===
+TEXT: Both model routes describe the same plant
+CHART title='DC motor – unit step in armature voltage' type=XY_SCATTER_LINES_NO_MARKERS (75) ncat=0 series=["'State-space (Ad, Bd, Cd)' n=50 min=0.0 max=29.7537 first=[0.0, 0.337861] last=[29.5711, 29.7537]", "'I/O  A(z⁻¹), B(z⁻¹)' n=50 min=0.0 max=29.7537 first=[0.0, 0.337861] last=[29.5711, 29.7537]"]
+CHART title='Drivetrain – unit step in engine torque' type=XY_SCATTER_LINES_NO_MARKERS (75) ncat=0 series=["'State-space (Ad, Bd, Cd)' n=500 min=0.0 max=0.310761 first=[0.0, 1.27071e-05] last=[0.310448, 0.310761]", "'I/O  A(z⁻¹), B(z⁻¹)' n=500 min=0.0 max=0.310761 first=[0.0, 1.27071e-05] last=[0.310448, 0.310761]"]
+TEXT: Max. difference between the two discrete step responses: 3e-13 (lab) · 2.2e-13 (project) → any SS vs I/O difference later comes from the controller, not from the model.
+TEXT: 7
+
+=== LONG S08 ===
+TEXT: 2
+TEXT: Predictive control methods
+TEXT: Prediction model · cost · optimisation · receding horizon
+TEXT: 8
+
+=== LONG S09 ===
+TEXT: State-space MPC: from prediction to an explicit gain
+TEXT: 1
+TEXT: Predict
+TEXT: X = Φ x(k) + Γ U
+      Φ = [Ad; …; AdN], Γ lower-triangular Adi−jBd
+TEXT: 2
+TEXT: Cost
+TEXT: V = Σ xiTQ xi + xNTP xN + Σ uiTR ui
+      G = 2(Ψ + ΓTΩΓ), F = 2ΓTΩΦ
+TEXT: 3
+TEXT: Target
+TEXT: [I−Ad −Bd; Cd 0] [x∞; u∞] = [0; r]
+      re-solved at each set-point change
+TEXT: 4
+TEXT: Control
+TEXT: U* = U∞ − G−1F (x − x∞)
+      u(k) = u∞ + K1(x − x∞) (first row)
+TABLE:
+  |  | N | Q | P | R | K₁ (first-move gain) | ρ(Ad + Bd K₁)
+  | DC motor | 3 | diag(0, 10) | diag(0, 10) | 0.2 | [-11.90  -1.899] | 0.209
+  | Drivetrain (repo) | 10 | diag(0, 0, 10⁻³) | diag(0, 0, 10⁻³) | 0.2 | [−2.5·10⁻⁸  3.6·10⁻⁷  −3.7·10⁻⁶] | 0.99755
+  | Drivetrain (re-tuned) | 100 | diag(0, 100, 0) | diag(0, 100, 0) | 0.2 | [-0.58  -11.52  -20.59] | 0.9844
+TEXT: 9
+
+=== LONG S10 ===
+TEXT: Constrained SS-MPC: one quadratic program per sample
+TEXT: Formulation (absolute input variables)
+TEXT: minU ½ UTG U + fTU
+      f = F(x − x∞) − G U∞
+      s.t. J U ≤ c + W x
+      J = ΥΓ + ℰ, W = −Δ − ΥΦ
+      u(k) = U*(1)
+TEXT: Per-stage block Mi xi + Ei ui ≤ bi stacks umin ≤ u ≤ umax and ymin ≤ C x ≤ ymax over the horizon (terminal block on xN only). Solved with quadprog (interior-point).
+TEXT: Unconstrained optimum is recovered when no constraint is active.
+TEXT: Implementation lesson: one coordinate system
+TEXT: The first version optimised the deviation ΔU = U − U∞ but kept the physical bounds in c.
+      So the QP limited the correction, not the voltage: with u∞ = 113.65 and |u| ≤ 150, the plant could receive 263.65.
+      Fix: optimise the absolute U, shift only the linear term (−G U∞) and apply U*(1) without adding u∞.
+      Bounds stay static and independent of the active reference (see doc/ISSUES.md).
+TEXT: 10
+
+=== LONG S11 ===
+TEXT: Input–output MPC (GPC): Diophantine equations to an RST law
+TEXT: 1
+TEXT: CARIMA model
+TEXT: A(z-1) y(t) = B(z-1) u(t−d−1) + C(z-1)/D(z-1) e(t)
+      D(z-1) = 1 − z-1 → integrated noise
+TEXT: 2
+TEXT: Two Diophantine eqs.
+TEXT: C = A D Ej + z−j Fj
+      Ej B = C Gj−d + z−j+d Hj−d
+      ŷ = G ũ + ŷ0 (solved recursively)
+TEXT: 3
+TEXT: Cost & optimum
+TEXT: J = Σj=hihp (ŷ − w)2 + λ Σ (Δu)2
+      ũ* = (GTG + λ I)−1 GT(w − ŷ0)
+      only γ = first row is used
+TEXT: 4
+TEXT: RST implementation
+TEXT: R D u(t) = T w(t+hp) − S y(t)
+      R = C + Σ γj z−1Hj−d
+      S = Σ γj Fj, T = C Σ γj z−hp+j
+TEXT: Why GPC is offset-free
+TEXT: D = 1 − z-1 puts an integrator in the loop; at steady state R·D = 0, so S(1)·y = T(1)·w. Our designs give S(1) = T(1) = 0.5396 (lab) and 0.9574 (project).
+TEXT: Design choices
+TEXT: C = 1 (no noise filter) · hi = d + 1 = 1 · hc = hp − d · each Diophantine solution is checked against the identity (residual < 10⁻⁸).
+TEXT: 11
+
+=== LONG S12 ===
+TEXT: Structural differences between the two families
+TABLE:
+  | Aspect | State-space MPC | Input–output MPC (GPC)
+  | Model | x(k+1) = Ad x + Bd u (physical states) | A y = z−d−1 B u + (C/D) e (polynomials)
+  | Feedback signal | full state x (ia, ω  or  ωe, ωw, θ) | measured output y and past inputs only
+  | Tuning knobs | N, Q, P, R | hi, hp, hc, λ, C(z⁻¹)
+  | Offset-free mechanism | steady-state target (x∞, u∞) – exact model needed | integrator from D = 1 − z⁻¹ – structural
+  | Constraints | natural: linear inequalities → QP | not in the analytical law (needs QP on Δu)
+  | Online cost | gain: 1 mat-vec · QP: iterative solve | one difference equation (RST)
+  | Initial state | any x₀ (e.g. regulation from [2; 100]) | assumes known past I/O (zero here)
+TEXT: SS: transparent, constraint-ready
+TEXT: GPC: robust to offsets, output feedback
+TEXT: 12
+
+=== LONG S13 ===
+TEXT: 3
+TEXT: Laboratory results – DC motor
+TEXT: Ts = 0.02 s · 2 s simulations · reference 100 → 200 rad/s at t = 1 s
+TEXT: 13
+
+=== LONG S14 ===
+TEXT: DC motor: four controllers on the same reference
+CHART title='Rotor speed' type=XY_SCATTER_LINES_NO_MARKERS (75) ncat=0 series=["'Reference' n=101 min=100.0 max=200.0 first=[100.0, 100.0] last=[200.0, 200.0]", "'SS-MPC' n=101 min=0.0 max=210.087 first=[0.0, 66.4612] last=[200.0, 200.0]", "'SS-MPC + QP' n=101 min=0.0 max=201.176 first=[0.0, 5.06791] last=[200.0, 200.0]", "'GPC' n=101 min=0.0 max=207.108 first=[0.0, 7.06048] last=[200.0, 200.0]", "'GPC + saturation' n=101 min=0.0 max=202.597 first=[0.0, 5.06791] last=[200.0, 200.0]"]
+CHART title='Armature voltage (SS-MPC off-scale)' type=XY_SCATTER_LINES_NO_MARKERS (75) ncat=0 series=["'+15 V limit' n=101 min=15.0 max=15.0 first=[15.0, 15.0] last=[15.0, 15.0]", "'−15 V limit' n=101 min=-15.0 max=-15.0 first=[-15.0, -15.0] last=[-15.0, -15.0]", "'SS-MPC + QP' n=101 min=-9.36881 max=15.0 first=[15.0, 15.0] last=[5.94532, 5.94532]", "'GPC' n=101 min=-6.20095 max=39.7721 first=[20.8976, 36.7995] last=[5.94532, 5.94532]", "'GPC + saturation' n=101 min=-1.15207 max=15.0 first=[15.0, 15.0] last=[5.94532, 5.94532]"]
+TEXT: Peak voltage: SS-MPC 200 V · GPC 39.8 V · both constrained variants 15 V. Only the QP limits the voltage while still anticipating the bound.
+TEXT: 14
+
+=== LONG S15 ===
+TEXT: DC motor: performance metrics (100 → 200 rad/s)
+TABLE:
+  | Controller | Overshoot [%] | Settling 2 % [s] | Peak |u| [V] | Samples |u| > 15 V | IAE | Time / step
+  | SS-MPC | 10.1 | 0.06 | 199.7 | 6 | 5.77 | 4.1 µs
+  | SS-MPC + QP | 0.8 | 0.14 | 15.0 | 0 | 19.04 | 0.99 ms
+  | GPC (λ = 0.8) | 7.1 | 0.16 | 39.8 | 6 | 13.33 | 2.4 µs
+  | GPC + saturation | 2.9 | 0.20 | 15.0 | 0 | 19.41 | 7.2 µs
+TEXT: Speed vs effort
+TEXT: SS-MPC (R = 0.2) is almost dead-beat (ρ = 0.21); GPC (ρ = 0.63) trades speed for a 5× smaller voltage peak.
+TEXT: Constraints
+TEXT: With ±15 V, QP and clipped GPC both settle in ~0.15–0.2 s; the QP keeps overshoot ≤ 1.2 % and the lower IAE.
+TEXT: Computation
+TEXT: Linear laws run in microseconds; the QP needs about a millisecond in MATLAB – still 20× below Ts = 20 ms.
+TEXT: 15
+
+=== LONG S16 ===
+TEXT: DC motor: regulation from x₀ = [2 A; 100 rad/s] to the origin
+CHART title='Rotor speed' type=XY_SCATTER_LINES_NO_MARKERS (75) ncat=0 series=["'Reference' n=26 min=0.0 max=0.0 first=[0.0, 0.0] last=[0.0, 0.0]", "'SS-MPC' n=26 min=-10.434 max=100.0 first=[100.0, 35.5783] last=[-1.06874e-14, -2.52334e-16]", "'SS-MPC + QP' n=26 min=-0.666143 max=102.714 first=[100.0, 102.714] last=[-7.13409e-12, 1.71315e-12]"]
+CHART title='Armature voltage (SS-MPC off-scale)' type=XY_SCATTER_LINES_NO_MARKERS (75) ncat=0 series=["'+15 V limit' n=26 min=15.0 max=15.0 first=[15.0, 15.0] last=[15.0, 15.0]", "'−15 V limit' n=26 min=-15.0 max=-15.0 first=[-15.0, -15.0] last=[-15.0, -15.0]", "'SS-MPC + QP' n=26 min=-15.0 max=12.569 first=[-15.0, -15.0] last=[-2.65175e-11, 2.16183e-12]"]
+TEXT: Unconstrained: settles in 0.06 s with |u| up to 214 V. Constrained: 0.14 s, |u| ≤ 15 V, overshoot 0.67 %. (GPC is not applicable: it assumes a known I/O history.)
+TEXT: 16
+
+=== LONG S17 ===
+TEXT: DC motor: GPC validation case (hp = 3, λ = 0.8)
+CHART title='' type=XY_SCATTER_LINES_NO_MARKERS (75) ncat=0 series=["'Reference' n=101 min=10.0 max=20.0 first=[10.0, 10.0] last=[20.0, 20.0]", "'GPC output' n=101 min=0.0 max=20.7108 first=[0.0, 0.706048] last=[20.0, 20.0]"]
+CHART title='' type=XY_SCATTER_LINES_NO_MARKERS (75) ncat=0 series=["'GPC control' n=101 min=-0.620095 max=3.97721 first=[2.08976, 3.67995] last=[0.594532, 0.594532]"]
+TEXT: 7.1 %
+TEXT: overshoot
+TEXT: 0.16 s
+TEXT: settling (2 %)
+TEXT: 3.98 V
+TEXT: peak voltage
+TEXT: ≈ 0
+TEXT: steady-state error (1e-9)
+TEXT: Matches the course validation plot
+TEXT: Reference 10 → 20 rad/s; voltage peak just under 4 V and the same overshoot shape as the reference figure of the laboratory theme.
+TEXT: 17
+
+=== LONG S18 ===
+TEXT: DC motor: the effort weights R and λ
+CHART title='SS-MPC (N = 3): peak |u| [V]' type=COLUMN_CLUSTERED (51) ncat=5 series=["'value' n=5 min=54.0 max=395.0 first=[395.0, 319.0] last=[116.0, 54.0]"]
+CHART title='GPC (hp = 3): peak |u| [V]' type=COLUMN_CLUSTERED (51) ncat=5 series=["'value' n=5 min=27.0 max=103.0 first=[103.0, 64.0] last=[33.0, 27.0]"]
+TABLE:
+  | R | 0.002 | 0.02 | 0.2 | 2 | 20
+  | ρ (closed loop) | 0.80 | 0.63 | 0.21 | 0.39 | 0.58
+  | IAE | 4.3 | 5.1 | 5.8 | 7.3 | 11.0
+TABLE:
+  | λ | 0.01 | 0.1 | 0.8 | 5 | 20
+  | ρ (closed loop) | 0.37 | 0.53 | 0.63 | 0.78 | 0.90
+  | Overshoot % | 7.7 | 8.1 | 7.1 | 15.9 | 36.1
+TEXT: Larger R or λ → smaller voltage, slower poles. Even R = 20 or λ = 20 cannot meet ±15 V without constraints.
+TEXT: 18
+
+=== LONG S19 ===
+TEXT: DC motor: effect of the horizon
+TEXT: SS-MPC: prediction horizon N
+TABLE:
+  | N | ρ | Overshoot % | Settling [s] | Peak |u| [V]
+  | 1 | 0.290 | 15.4 | 0.08 | 257
+  | 2 | 0.222 | 10.7 | 0.06 | 202
+  | 3 | 0.209 | 10.1 | 0.06 | 200
+  | 5 | 0.209 | 10.1 | 0.06 | 200
+  | 10 | 0.209 | 10.1 | 0.06 | 200
+  | 20 | 0.209 | 10.1 | 0.06 | 200
+TEXT: GPC: prediction horizon hp (hc = hp)
+TABLE:
+  | hp | ρ | Overshoot % | Settling [s] | IAE
+  | 2 | 0.750 | 19.4 | 0.26 | 11.9
+  | 3 | 0.626 | 7.1 | 0.16 | 13.3
+  | 5 | 0.615 | 6.3 | 0.20 | 21.2
+  | 10 | 0.604 | 5.3 | 0.30 | 41.0
+  | 20 | 0.604 | 5.3 | 0.50 | 81.0
+TEXT: SS: converges after N ≈ 3
+TEXT: With P = Q the finite-horizon gain approaches the infinite-horizon (LQR-like) solution quickly; longer N adds no performance, only QP size.
+TEXT: GPC: longer hp damps but delays
+TEXT: Overshoot drops from 19 % to 5 %, yet settling grows: the set-point enters as w(t + hp) with no preview, so T(z⁻¹) spreads it over hp samples.
+TEXT: 19
+
+=== LONG S20 ===
+TEXT: 4
+TEXT: Project results – vehicle drivetrain
+TEXT: Ts = 0.01 s · 30 s simulations · wheel-speed reference 20 → 50 rad/s at t = 15 s
+TEXT: 20
+
+=== LONG S21 ===
+TEXT: Drivetrain: diagnosing the repository SS tuning
+CHART title='' type=XY_SCATTER_LINES_NO_MARKERS (75) ncat=0 series=["'Reference' n=601 min=20.0 max=50.0 first=[20.0, 20.0] last=[50.0, 50.0]", "'Repo SS-MPC' n=601 min=0.0 max=49.2339 first=[0.0, 0.0312083] last=[49.2244, 49.2339]", "'Repo SS-MPC + QP (±80 N·m)' n=601 min=0.0 max=34.8018 first=[0.0, 0.0312083] last=[34.7969, 34.8018]", "'Re-tuned SS-MPC' n=601 min=0.0 max=50.0122 first=[0.0, 0.290594] last=[50.0, 50.0]"]
+TEXT: Weights only on θ → K₁ ≈ 0
+TEXT: Q = P = diag(0, 0, 10−3) gives |K₁| ≈ 3.7·10⁻⁶; ρ = 0.99755 is the open-loop pole e−0.246·Ts. The loop runs on the feed-forward u∞ only.
+TEXT: ±80 N·m makes 50 rad/s infeasible
+TEXT: u∞(50) = 113.6 N·m > 80 N·m: the QP saturates and stays 15.2 rad/s below the set-point. The theme range 0–120 N·m is feasible.
+TEXT: 21
+
+=== LONG S22 ===
+TEXT: Drivetrain: re-tuned SS-MPC vs GPC, both with a 1 s horizon
+CHART title='Wheel speed' type=XY_SCATTER_LINES_NO_MARKERS (75) ncat=0 series=["'Reference' n=601 min=20.0 max=50.0 first=[20.0, 20.0] last=[50.0, 50.0]", "'SS-MPC (N = 100)' n=601 min=0.0 max=50.0122 first=[0.0, 0.290594] last=[50.0, 50.0]", "'GPC (hp = 100, λ = 1)' n=601 min=0.0 max=51.0086 first=[0.0, 6.6083e-05] last=[50.0, 50.0]"]
+CHART title='Engine torque around the second step' type=XY_SCATTER_LINES_NO_MARKERS (75) ncat=0 series=["'120 N·m (theme)' n=501 min=120.0 max=120.0 first=[120.0, 120.0] last=[120.0, 120.0]", "'SS-MPC (N = 100)' n=501 min=45.4596 max=698.861 first=[45.4596, 45.4596] last=[113.691, 113.686]", "'GPC (hp = 100, λ = 1)' n=501 min=45.4596 max=410.153 first=[45.4596, 45.4596] last=[113.74, 113.736]"]
+TABLE:
+  |  | Settling [s] | Overshoot % | Peak |Te| [N·m] | max |ΔTe| / step | IAE
+  | SS-MPC | 1.81 | 0.04 | 699 | 653 | 22.0
+  | GPC | 2.41 | 3.37 | 410 | 6.8 | 52.0
+TEXT: 22
+
+=== LONG S23 ===
+TEXT: Drivetrain: engine torque limited to 0 … 120 N·m (theme)
+CHART title='Wheel speed' type=XY_SCATTER_LINES_NO_MARKERS (75) ncat=0 series=["'Reference' n=601 min=20.0 max=50.0 first=[20.0, 20.0] last=[50.0, 50.0]", "'SS-MPC + QP' n=601 min=0.0 max=50.0 first=[0.0, 0.0823808] last=[50.0, 50.0]", "'GPC + saturation' n=601 min=0.0 max=50.0206 first=[0.0, 6.6083e-05] last=[50.0, 50.0]", "'SS-MPC + QP (±80)' n=601 min=0.0 max=34.8144 first=[0.0, 0.0549205] last=[34.8097, 34.8144]"]
+CHART title='Engine torque' type=XY_SCATTER_LINES_NO_MARKERS (75) ncat=0 series=["'120 N·m' n=601 min=120.0 max=120.0 first=[120.0, 120.0] last=[120.0, 120.0]", "'SS-MPC + QP' n=601 min=45.4595 max=120.0 first=[120.0, 120.0] last=[113.649, 113.649]", "'GPC + saturation' n=601 min=0.0305674 max=120.0 first=[0.0305674, 0.527447] last=[113.649, 113.649]", "'SS-MPC + QP (±80)' n=601 min=45.4596 max=80.0 first=[80.0, 80.0] last=[80.0, 80.0]"]
+TABLE:
+  |  | Settling 20 / 50 [s] | Overshoot % | Offset at 50 [rad/s] | IAE | Time / step
+  | SS-MPC + QP (0–120) | 2.42 / 9.24 | 0.00 | 0.000 | 113.2 | 1.73 ms
+  | GPC + saturation | 2.44 / 9.54 | 1.24 | 0.000 | 130.0 | 1.3 µs
+  | SS-MPC + QP (±80) | 3.59 / – | 0.00 | 15.2 | 312.6 | 1.69 ms
+TEXT: 23
+
+=== LONG S24 ===
+TEXT: Drivetrain: horizon and λ trade-offs
+TEXT: SS-MPC re-tuned: N
+TABLE:
+  | N | Settling [s] | Peak |Te|
+  | 10 | 8.46 | 175
+  | 25 | 2.60 | 484
+  | 50 | 2.19 | 585
+  | 100 | 1.81 | 699
+  | 200 | 1.80 | 709
+TEXT: GPC: λ (hp = 100)
+TABLE:
+  | λ | Settling [s] | Overshoot % | Peak |Te|
+  | 0.01 | 1.59 | 3.8 | 881
+  | 0.1 | 1.67 | 4.7 | 657
+  | 1 | 2.41 | 3.4 | 410
+  | 10 | 3.70 | 9.6 | 308
+  | 100 | 12.23 | 26.3 | 207
+TEXT: GPC: hp (λ = 1)
+TABLE:
+  | hp | Settling [s] | Overshoot %
+  | 10 | > 15 | 32.9
+  | 25 | 10.13 | 48.0
+  | 50 | 2.61 | 14.4
+  | 100 | 2.41 | 3.4
+  | 200 | 3.38 | 3.3
+TEXT: The horizon must cover the slow dynamics: N = 10 (0.1 s) leaves SS-MPC at 8.5 s settling; from N ≈ 50 (0.5 s) it saturates at ≈ 1.8 s.
+      GPC needs hp ≳ 50 to damp the 2.4 Hz shuffle mode: hp = 10–25 gives 33–48 % overshoot.
+      λ moves GPC along a speed–torque curve: 881 N·m / 1.6 s at λ = 0.01 down to 207 N·m / 12 s at λ = 100.
+TEXT: 24
+
+=== LONG S25 ===
+TEXT: Robustness: offset under disturbance and model error
+CHART title='DC motor: −1 V input disturbance at 0.5 s' type=XY_SCATTER_LINES_NO_MARKERS (75) ncat=0 series=["'Reference' n=35 min=100.0 max=100.0 first=[100.0, 100.0] last=[100.0, 100.0]", "'SS-MPC' n=35 min=99.4404 max=100.0 first=[100.0, 100.0] last=[99.4916, 99.4916]", "'GPC' n=35 min=99.0724 max=100.112 first=[100.1, 100.014] last=[100.0, 100.0]"]
+CHART title='Drivetrain: −10 N·m torque loss at 7.5 s' type=XY_SCATTER_LINES_NO_MARKERS (75) ncat=0 series=["'Reference' n=496 min=20.0 max=20.0 first=[20.0, 20.0] last=[20.0, 20.0]", "'SS-MPC (re-tuned)' n=496 min=19.5407 max=20.0007 first=[19.9989, 19.9987] last=[19.5409, 19.5409]", "'GPC' n=496 min=19.785 max=20.0164 first=[20.0002, 19.9998] last=[20.0, 20.0]"]
+TABLE:
+  | Steady-state error [rad/s] | Lab: −1 V disturbance | Lab: J +30 %, R +20 % | Project: −10 N·m | Project: mv +25 %, kf −20 %
+  | SS-MPC | 0.508 | 0.153 / 0.305 | 0.459 | 0.002 / 0.005
+  | GPC | 0.000 | 0.000 / 0.000 | 0.000 | 0.000 / 0.000
+TEXT: 25
+
+=== LONG S26 ===
+TEXT: Torque-rate limit and computational cost
+CHART title='Drivetrain: max |ΔTe| per sample [N·m] (limit 2.5)' type=COLUMN_CLUSTERED (51) ncat=4 series=["'value' n=4 min=4.6 max=653.4 first=[653.4, 74.5] last=[6.8, 4.6]"]
+CHART title='Mean computation per sample [µs] (MATLAB)' type=COLUMN_CLUSTERED (51) ncat=6 series=["'value' n=6 min=0.596 max=1730.0 first=[4.13, 989.0] last=[1730.0, 1.34]"]
+TEXT: No design meets |ΔTe| ≤ 2.5 N·m: it needs Δu rows in the QP (not yet encoded). GPC, penalising Δu, is closest.
+TEXT: QP time grows with N (100 variables on the drivetrain) but stays below Ts = 10 ms; linear laws are ~1000× cheaper.
+TEXT: 26
+
+=== LONG S27 ===
+TEXT: Overall comparison
+TABLE:
+  | Plant · controller | Settling [s] | Overshoot % | Peak |u| | Input limit met | Zero offset w/ disturbance | Time / step
+  | Lab · SS-MPC | 0.06 | 10.1 | 200 V | no | no | 4.1 µs
+  | Lab · SS-MPC + QP | 0.14 | 0.8 | 15 V | yes | no | 0.99 ms
+  | Lab · GPC | 0.16 | 7.1 | 39.8 V | no | yes | 2.4 µs
+  | Lab · GPC + saturation | 0.20 | 2.9 | 15 V | yes | yes | 7.2 µs
+  | Project · SS-MPC (repo) | > 15 | 0.0 | 114 N·m | no | no | 0.3 µs
+  | Project · SS-MPC (re-tuned) | 1.81 | 0.04 | 699 N·m | no | no | 0.6 µs
+  | Project · SS-MPC + QP (0–120) | 2.42 | 0.00 | 120 N·m | yes | no | 1.73 ms
+  | Project · GPC | 2.41 | 3.4 | 410 N·m | no | yes | 1.3 µs
+  | Project · GPC + saturation | 2.44 | 1.2 | 120 N·m | yes | yes | 1.3 µs
+TEXT: Settling and overshoot on the first reference step (lab 0 → 100 rad/s, project 0 → 20 rad/s). Zero-offset column from the disturbance tests.
+TEXT: 27
+
+=== LONG S28 ===
+TEXT: State-space or input–output? Our verdict
+TEXT: Choose state-space MPC when
+TEXT: hard input/output/state limits must be guaranteed (QP)
+      the states are measured or can be estimated
+      a physical model with meaningful states exists (drivetrain torsion θ)
+      regulation from arbitrary initial states is needed
+      you can add integral action (disturbance model) for offset-free tracking
+TEXT: Choose input–output MPC (GPC) when
+TEXT: only the output is measured; the model comes from identification
+      offset-free tracking under disturbances and model errors is essential
+      smooth actuation matters (Δu penalty, smallest |ΔTe|)
+      a fixed, cheap RST controller is desirable for embedded deployment
+      constraints are mild or can be handled by clipping
+TEXT: Bottom line: with equal horizons nominal performance is similar – the deciding factors are guaranteed constraints (state-space + QP) versus structural offset-free robustness (GPC).
+TEXT: 28
+
+=== LONG S29 ===
+TEXT: Conclusions and next steps
+TEXT: 1
+TEXT: Both routes were implemented from first principles (prediction matrices, Diophantine recursion) and validated against the course figures.
+TEXT: 2
+TEXT: Constraints matter on both plants: unconstrained designs ask for 13× (lab) and 4–6× (project) the available input.
+TEXT: 3
+TEXT: SS-MPC tracks well only with the right weights and horizon – the repository drivetrain tuning was effectively open loop.
+TEXT: 4
+TEXT: GPC's integrator gives offset-free behaviour that our SS-MPC lacks; the QP is the only formulation with guaranteed limits.
+TEXT: Next steps
+TEXT: Offset-free SS-MPC: disturbance observer or Δu-augmented state
+      Encode the remaining project limits: |ΔTe| ≤ 2.5 N·m and engine/wheel speed bounds
+      Constrained GPC: QP on ũ with the same G matrix
+      Reference preview w(t + j) in GPC to remove the hp-dependent lag
+      Kalman filter so SS-MPC needs only ω / ωw
+      Promote the re-tuned drivetrain weights into project_ss.json
+TEXT: 29
+
+=== LONG S30 ===
+TEXT: Thank you
+TEXT: Questions and discussion
+TEXT: Gavril Emil-Constantin · Minea Eduard-Constantin
+TEXT: Every figure is reproducible:
+      matlab -batch "run('_scratch/deck/mx_deck_experiments.m')"
+      controllers in src/helpers · configurations in src/laboratory and src/project

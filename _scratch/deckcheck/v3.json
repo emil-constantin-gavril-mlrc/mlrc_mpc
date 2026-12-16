@@ -1,0 +1,575 @@
+{
+ "S08": [
+  {
+   "title": "Rotor speed",
+   "name": "Target",
+   "n": 101,
+   "min": 100.0,
+   "max": 200.0,
+   "first3": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "last3": [
+    200.0,
+    200.0,
+    200.0
+   ]
+  },
+  {
+   "title": "Rotor speed",
+   "name": "SS-MPC",
+   "n": 101,
+   "min": 0.0,
+   "max": 210.087,
+   "first3": [
+    0.0,
+    66.4612,
+    110.087
+   ],
+   "last3": [
+    200.0,
+    200.0,
+    200.0
+   ]
+  },
+  {
+   "title": "Rotor speed",
+   "name": "SS-MPC + QP",
+   "n": 101,
+   "min": 0.0,
+   "max": 201.176,
+   "first3": [
+    0.0,
+    5.06791,
+    17.0942
+   ],
+   "last3": [
+    200.0,
+    200.0,
+    200.0
+   ]
+  },
+  {
+   "title": "Rotor speed",
+   "name": "GPC",
+   "n": 101,
+   "min": 0.0,
+   "max": 207.108,
+   "first3": [
+    0.0,
+    7.06048,
+    29.1879
+   ],
+   "last3": [
+    200.0,
+    200.0,
+    200.0
+   ]
+  },
+  {
+   "title": "Rotor speed",
+   "name": "GPC + clipping",
+   "n": 101,
+   "min": 0.0,
+   "max": 202.597,
+   "first3": [
+    0.0,
+    5.06791,
+    17.0942
+   ],
+   "last3": [
+    200.0,
+    200.0,
+    200.0
+   ]
+  },
+  {
+   "title": "Voltage (SS-MPC off the chart: 200 V)",
+   "name": "+15 V limit",
+   "n": 101,
+   "min": 15.0,
+   "max": 15.0,
+   "first3": [
+    15.0,
+    15.0,
+    15.0
+   ],
+   "last3": [
+    15.0,
+    15.0,
+    15.0
+   ]
+  },
+  {
+   "title": "Voltage (SS-MPC off the chart: 200 V)",
+   "name": "\u221215 V limit",
+   "n": 101,
+   "min": -15.0,
+   "max": -15.0,
+   "first3": [
+    -15.0,
+    -15.0,
+    -15.0
+   ],
+   "last3": [
+    -15.0,
+    -15.0,
+    -15.0
+   ]
+  },
+  {
+   "title": "Voltage (SS-MPC off the chart: 200 V)",
+   "name": "SS-MPC + QP",
+   "n": 101,
+   "min": -9.36881,
+   "max": 15.0,
+   "first3": [
+    15.0,
+    15.0,
+    15.0
+   ],
+   "last3": [
+    5.94532,
+    5.94532,
+    5.94532
+   ]
+  },
+  {
+   "title": "Voltage (SS-MPC off the chart: 200 V)",
+   "name": "GPC",
+   "n": 101,
+   "min": -6.20095,
+   "max": 39.7721,
+   "first3": [
+    20.8976,
+    36.7995,
+    29.2758
+   ],
+   "last3": [
+    5.94532,
+    5.94532,
+    5.94532
+   ]
+  },
+  {
+   "title": "Voltage (SS-MPC off the chart: 200 V)",
+   "name": "GPC + clipping",
+   "n": 101,
+   "min": -1.15207,
+   "max": 15.0,
+   "first3": [
+    15.0,
+    15.0,
+    15.0
+   ],
+   "last3": [
+    5.94532,
+    5.94532,
+    5.94532
+   ]
+  }
+ ],
+ "S09": [
+  {
+   "title": "",
+   "name": "Target",
+   "n": 601,
+   "min": 20.0,
+   "max": 50.0,
+   "first3": [
+    20.0,
+    20.0,
+    20.0
+   ],
+   "last3": [
+    50.0,
+    50.0,
+    50.0
+   ]
+  },
+  {
+   "title": "",
+   "name": "Original tuning",
+   "n": 601,
+   "min": 0.0,
+   "max": 49.2339,
+   "first3": [
+    0.0,
+    0.031208,
+    0.188231
+   ],
+   "last3": [
+    49.2148,
+    49.2244,
+    49.2339
+   ]
+  },
+  {
+   "title": "",
+   "name": "Re-tuned",
+   "n": 601,
+   "min": 0.0,
+   "max": 50.0122,
+   "first3": [
+    0.0,
+    0.290594,
+    1.68294
+   ],
+   "last3": [
+    50.0,
+    50.0,
+    50.0
+   ]
+  }
+ ],
+ "S10": [
+  {
+   "title": "Wheel speed",
+   "name": "Target",
+   "n": 601,
+   "min": 20.0,
+   "max": 50.0,
+   "first3": [
+    20.0,
+    20.0,
+    20.0
+   ],
+   "last3": [
+    50.0,
+    50.0,
+    50.0
+   ]
+  },
+  {
+   "title": "Wheel speed",
+   "name": "SS-MPC",
+   "n": 601,
+   "min": 0.0,
+   "max": 50.0122,
+   "first3": [
+    0.0,
+    0.290594,
+    1.68294
+   ],
+   "last3": [
+    50.0,
+    50.0,
+    50.0
+   ]
+  },
+  {
+   "title": "Wheel speed",
+   "name": "GPC",
+   "n": 601,
+   "min": 0.0,
+   "max": 51.0086,
+   "first3": [
+    0.0,
+    6.6e-05,
+    0.000998
+   ],
+   "last3": [
+    50.0,
+    50.0,
+    50.0
+   ]
+  },
+  {
+   "title": "Engine torque after the second step",
+   "name": "120 N\u00b7m limit",
+   "n": 501,
+   "min": 120.0,
+   "max": 120.0,
+   "first3": [
+    120.0,
+    120.0,
+    120.0
+   ],
+   "last3": [
+    120.0,
+    120.0,
+    120.0
+   ]
+  },
+  {
+   "title": "Engine torque after the second step",
+   "name": "SS-MPC",
+   "n": 501,
+   "min": 45.4596,
+   "max": 698.861,
+   "first3": [
+    45.4596,
+    45.4596,
+    45.4596
+   ],
+   "last3": [
+    113.696,
+    113.691,
+    113.686
+   ]
+  },
+  {
+   "title": "Engine torque after the second step",
+   "name": "GPC",
+   "n": 501,
+   "min": 45.4596,
+   "max": 410.153,
+   "first3": [
+    45.4596,
+    45.4596,
+    45.4596
+   ],
+   "last3": [
+    113.744,
+    113.74,
+    113.736
+   ]
+  }
+ ],
+ "S11": [
+  {
+   "title": "Wheel speed (torque 0\u2013120 N\u00b7m)",
+   "name": "Target",
+   "n": 601,
+   "min": 20.0,
+   "max": 50.0,
+   "first3": [
+    20.0,
+    20.0,
+    20.0
+   ],
+   "last3": [
+    50.0,
+    50.0,
+    50.0
+   ]
+  },
+  {
+   "title": "Wheel speed (torque 0\u2013120 N\u00b7m)",
+   "name": "SS-MPC + QP",
+   "n": 601,
+   "min": 0.0,
+   "max": 50.0,
+   "first3": [
+    0.0,
+    0.082381,
+    0.496875
+   ],
+   "last3": [
+    50.0,
+    50.0,
+    50.0
+   ]
+  },
+  {
+   "title": "Wheel speed (torque 0\u2013120 N\u00b7m)",
+   "name": "GPC + clipping",
+   "n": 601,
+   "min": 0.0,
+   "max": 50.0206,
+   "first3": [
+    0.0,
+    6.6e-05,
+    0.000998
+   ],
+   "last3": [
+    50.0,
+    50.0,
+    50.0
+   ]
+  },
+  {
+   "title": "Engine torque",
+   "name": "120 N\u00b7m limit",
+   "n": 601,
+   "min": 120.0,
+   "max": 120.0,
+   "first3": [
+    120.0,
+    120.0,
+    120.0
+   ],
+   "last3": [
+    120.0,
+    120.0,
+    120.0
+   ]
+  },
+  {
+   "title": "Engine torque",
+   "name": "SS-MPC + QP",
+   "n": 601,
+   "min": 45.4595,
+   "max": 120.0,
+   "first3": [
+    120.0,
+    120.0,
+    120.0
+   ],
+   "last3": [
+    113.649,
+    113.649,
+    113.649
+   ]
+  },
+  {
+   "title": "Engine torque",
+   "name": "GPC + clipping",
+   "n": 601,
+   "min": 0.030567,
+   "max": 120.0,
+   "first3": [
+    0.030567,
+    0.527447,
+    1.50613
+   ],
+   "last3": [
+    113.649,
+    113.649,
+    113.649
+   ]
+  }
+ ],
+ "S12": [
+  {
+   "title": "DC motor loses 1 V at t = 0.5 s",
+   "name": "Target",
+   "n": 35,
+   "min": 100.0,
+   "max": 100.0,
+   "first3": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "last3": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "title": "DC motor loses 1 V at t = 0.5 s",
+   "name": "SS-MPC",
+   "n": 35,
+   "min": 99.4404,
+   "max": 100.0,
+   "first3": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "last3": [
+    99.4916,
+    99.4916,
+    99.4916
+   ]
+  },
+  {
+   "title": "DC motor loses 1 V at t = 0.5 s",
+   "name": "GPC",
+   "n": 35,
+   "min": 99.0724,
+   "max": 100.112,
+   "first3": [
+    100.1,
+    100.014,
+    99.9733
+   ],
+   "last3": [
+    100.0,
+    100.0,
+    100.0
+   ]
+  },
+  {
+   "title": "Engine loses 10 N\u00b7m at t = 7.5 s",
+   "name": "Target",
+   "n": 496,
+   "min": 20.0,
+   "max": 20.0,
+   "first3": [
+    20.0,
+    20.0,
+    20.0
+   ],
+   "last3": [
+    20.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "title": "Engine loses 10 N\u00b7m at t = 7.5 s",
+   "name": "SS-MPC",
+   "n": 496,
+   "min": 19.5407,
+   "max": 20.0007,
+   "first3": [
+    19.9989,
+    19.9987,
+    19.9987
+   ],
+   "last3": [
+    19.5409,
+    19.5409,
+    19.5409
+   ]
+  },
+  {
+   "title": "Engine loses 10 N\u00b7m at t = 7.5 s",
+   "name": "GPC",
+   "n": 496,
+   "min": 19.785,
+   "max": 20.0164,
+   "first3": [
+    20.0002,
+    19.9998,
+    19.9996
+   ],
+   "last3": [
+    20.0,
+    20.0,
+    20.0
+   ]
+  }
+ ],
+ "S13": [
+  {
+   "title": "Biggest torque jump per step [N\u00b7m] (drivetrain, log scale)",
+   "name": "value",
+   "n": 4,
+   "min": 4.6,
+   "max": 653.4,
+   "first3": [
+    653.4,
+    74.5,
+    6.8
+   ],
+   "last3": [
+    74.5,
+    6.8,
+    4.6
+   ]
+  },
+  {
+   "title": "Computing time per step [\u00b5s] (log scale)",
+   "name": "value",
+   "n": 3,
+   "min": 0.6,
+   "max": 1700.0,
+   "first3": [
+    0.6,
+    1700.0,
+    1.3
+   ],
+   "last3": [
+    0.6,
+    1700.0,
+    1.3
+   ]
+  }
+ ]
+}

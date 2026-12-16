@@ -59,20 +59,20 @@ const mid = (t) => ({ text: t, options: { bold: true, color: "B7791F", fontSize:
     T(s, head, { x: x + 0.3, y: 2.25, w: 5.4, h: 0.85, fontSize: 18, bold: true, fontFace: "Cambria" });
     bullets(s, lines, { x: x + 0.3, y: 3.15, w: 5.4, h: 2.4, fontSize: 16 });
   };
-  col(0.6, M.ss, "State-space MPC", "Inside view: tracks the machine’s internal quantities (current, speeds, shaft twist).", [
-    "Plans directly with physical limits → the QP version guarantees them",
+  col(0.6, M.ss, "SS (state-space) MPC", "Inside view: tracks the machine’s internal quantities (current, speeds, shaft twist).", [
+    "Plans directly with physical limits → the QP version guarantees them through standard constraints",
     "Needs every internal quantity measured or estimated",
     "Hits the target exactly only if the model is exact",
   ]);
-  col(6.75, M.gpc, "GPC (input–output MPC)", "Outside view: uses only the command history and the measured output.", [
-    "Built-in integral action → no lasting error",
-    "Smooth commands: it penalises changes, not levels",
-    "Its standard form does not know the limits",
+  col(6.75, M.gpc, "GPC (input–output) MPC", "Outside view: uses only the command history and the measured output.", [
+    "Built-in integrator (D polynomial) → no steady-state error",
+    "Smooth commands: it penalizes changes, not individual values",
+    "Its unconstrained form does not impose limits for IO values the way the QP optimizer does for SS",
   ]);
   card(s, 0.6, 5.85, 12.1, 0.9, "F3F7F8");
   T(s, [
     { text: "GPC = Generalized Predictive Control", options: { bold: true } },
-    { text: " (Clarke et al., 1987). We built both versions for two machines, plus a state-space version that solves an optimisation (QP) at every step to respect the limits." },
+    { text: " (Clarke et al., 1987). We modeled controllers for both versions (SS & IO) of the two machines, plus a state-space version that solves an optimisation (QP) at every step to respect imposed constraints." },
   ], { x: 0.85, y: 5.92, w: 11.6, h: 0.76, fontSize: 14, valign: "middle", color: C.text2 });
   s.addNotes("");
 }
@@ -94,9 +94,9 @@ const mid = (t) => ({ text: t, options: { bold: true, color: "B7791F", fontSize:
     T(s, challenge, { x: x + 0.45, y: 5.42, w: 5.05, h: 1.0, fontSize: 15, color: C.text2 });
   };
   mach(0.6, M.qp, "Laboratory", "DC motor", [["We command", "armature voltage"], ["We control", "rotor speed"], ["Hard limit", "±15 V"]],
-    "Very fast and easy to move – which tempts the controller to ask for far more voltage than exists.");
+    "Fast and easy to move – which tempts the controller to ask for far more voltage than the actuator could provide.");
   mach(6.75, M.gpc, "Project", "Vehicle drivetrain", [["We command", "engine torque"], ["We control", "wheel speed"], ["Hard limit", "0 – 120 N·m"]],
-    "A springy shaft that oscillates (2.4 Hz) and a heavy, slow vehicle (≈ 4 s). Holding 50 rad/s already needs 114 N·m.");
+    "A shaft that oscillates (spring-damper @2.4 Hz) and a heavy, slow vehicle (≈ 4 s). Holding 50 rad/s already requires 114 N·m.");
   s.addNotes("");
 }
 
@@ -105,15 +105,15 @@ const mid = (t) => ({ text: t, options: { bold: true, color: "B7791F", fontSize:
   const s = slide("CONTENT", "Introduction");
   title(s, "What we found, in one slide");
   const items = [
-    { v: "200 V vs 15 V", c: M.qp, h: "Limits must be built in", d: "Without them, the motor controller asks for 13× the available voltage. The QP version stays inside." },
-    { v: "0 error", c: M.gpc, h: "GPC shrugs off disturbances", d: "It always returns exactly to the target; state-space MPC keeps a small lasting error." },
-    { v: "1.8 s vs 2.4 s", c: M.ss, h: "Same look-ahead, similar speed", d: "On the drivetrain both methods reach the target in about two seconds." },
-    { v: "µs vs ms", c: M.sat, h: "Guarantees cost computation", d: "Solving the QP takes ~1000× longer than the simple control laws – still fast enough." },
+    { v: "DC motor - 200 V vs 15 V", c: M.qp, h: "Limits must be built in", d: "Without them, the motor controller asks for 13× the available voltage. The QP version stays inside." },
+    { v: "IO - 0 steady state error", c: M.gpc, h: "GPC shrugs off disturbances", d: "Integrator allows for efficient target tracking; state-space MPC does not compensate steady state error." },
+    { v: "Drivetrain - 1.8 s vs 2.4 s", c: M.ss, h: "Same look-ahead, similar speed", d: "On the drivetrain both methods reach the target in about two seconds." },
+    { v: "Constraint cost - µs vs ms", c: M.sat, vw: 5.9, h: "Guarantees cost computation", d: "Solving the QP takes ~1000× longer than the unconstrained control laws – still fast enough for our study case." },
   ];
   items.forEach((it, i) => {
     const x = 0.6 + (i % 2) * 6.15, y = 1.5 + Math.floor(i / 2) * 2.7;
     card(s, x, y, 5.95, 2.45);
-    T(s, it.v, { x: x + 0.3, y: y + 0.25, w: 5.4, h: 0.75, fontSize: 34, bold: true, color: it.c, fontFace: "Cambria", valign: "middle" });
+    T(s, it.v, { x: x + 0.3, y: y + 0.25, w: it.vw || 5.4, h: 0.75, fontSize: 34, bold: true, color: it.c, fontFace: "Cambria", valign: "middle" });
     T(s, it.h, { x: x + 0.3, y: y + 1.05, w: 5.4, h: 0.38, fontSize: 18, bold: true });
     T(s, it.d, { x: x + 0.3, y: y + 1.5, w: 5.4, h: 0.85, fontSize: 15, color: C.text2 });
   });
@@ -138,9 +138,9 @@ const mid = (t) => ({ text: t, options: { bold: true, color: "B7791F", fontSize:
     { name: "GPC + clipping", values: L.io_ref_sat.u, color: M.sat }] });
   const tiles = [
     [M.ss, "SS-MPC", `${f(L.ss_unc_ref.umax_abs, 0)} V`, "fastest, but impossible"],
-    [M.gpc, "GPC", `${f(L.io_ref.umax_abs, 0)} V`, "gentler, still too much"],
-    [M.qp, "SS-MPC + QP", "15 V", `on target in ${f(segs(L.ss_con_ref)[0].ts, 2)} s`],
-    [M.sat, "GPC + clipping", "15 V", `on target in ${f(segs(L.io_ref_sat)[0].ts, 2)} s`],
+    [M.gpc, "GPC - FALSE", `${f(L.io_ref.umax_abs, 0)} V`, "gentler, still too much"],
+    [M.qp, "SS-MPC + QP", "15 V", "on target in ~0.15 s"],
+    [M.sat, "GPC + clipping - FALSE", "15 V", `on target in ${f(segs(L.io_ref_sat)[0].ts, 2)} s`],
   ];
   tiles.forEach(([c, nm, v, d], i) => {
     const x = 0.6 + i * 3.05;
@@ -172,7 +172,7 @@ const mid = (t) => ({ text: t, options: { bold: true, color: "B7791F", fontSize:
 // 8 ---------------------------------------------------------------- SS vs GPC drivetrain
 {
   const s = slide("CONTENT", "Project: drivetrain");
-  title(s, "Drivetrain: same look-ahead, similar speed");
+  title(s, [{ text: "Drivetrain unconstrained SS vs IO", options: { breakLine: true } }, { text: "Same look-ahead, similar speed" }]);
   tsChart(s, { x: 0.6, y: 1.35, w: 6.0, h: 4.3, t: prjT, step: 5, yTitle: "Wheel speed [rad/s]", title: "Wheel speed", xMajor: 5, series: [
     { name: "Target", values: P.io_ref.w, color: M.ref },
     { name: "SS-MPC", values: P.sst_unc_ref.y, color: M.ss },

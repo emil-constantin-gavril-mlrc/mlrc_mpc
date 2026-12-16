@@ -1,0 +1,64 @@
+{
+  "physical": {
+    "Je": 0.184,
+    "Jg": 1.1828,
+    "Jw": 5.38,
+    "bf": 42,
+    "kf": 6000,
+    "be": 0.15,
+    "ba": 2.7,
+    "ig": 3.778,
+    "if": 3.667,
+    "mv": 1367.5,
+    "rw": 0.281,
+    "Te_max": 120,
+    "Te_delt": 2.5,
+    "we_min": 62.83,
+    "we_max": 523.6,
+    "ww_min": 0,
+    "ww_max": 247.1
+  },
+  "transferFunction": {
+    "num": [
+      "bf/((Je + Jg/(ig * if)^2) * (Jw + mv * rw^2) * (ig * if))",
+      "kf/((Je + Jg/(ig * if)^2) * (Jw + mv * rw^2) * (ig * if))"
+    ],
+    "den": [
+      "1",
+      "be/(Je + Jg/(ig * if)^2) + bf/((Je + Jg/(ig * if)^2) * (ig * if)^2) + (bf + ba)/(Jw + mv * rw^2)",
+      "((be/(Je + Jg/(ig * if)^2) + bf/((Je + Jg/(ig * if)^2) * (ig * if)^2)) * ((bf + ba)/(Jw + mv * rw^2))) + kf/(Jw + mv * rw^2) - bf^2/((Je + Jg/(ig * if)^2) * (Jw + mv * rw^2) * (ig * if)^2) + kf/((Je + Jg/(ig * if)^2) * (ig * if)^2)",
+      "((be/(Je + Jg/(ig * if)^2) + bf/((Je + Jg/(ig * if)^2) * (ig * if)^2)) * (kf/(Jw + mv * rw^2))) - (bf/(Je + Jg/(ig * if)^2) / (ig * if) * kf/(Jw + mv * rw^2) / (ig * if)) + ((-kf/(Je + Jg/(ig * if)^2) / (ig * if)) / (ig * if) * (-(bf + ba)/(Jw + mv * rw^2))) + ((-kf/(Je + Jg/(ig * if)^2) / (ig * if)) * (bf/(Jw + mv * rw^2) / (ig * if)))"
+    ]
+  },
+  "ioMPC": {
+    "hp": 100,
+    "lambda": 1,
+    "C": 1,
+    "D": [
+      1,
+      -1
+    ]
+  },
+  "constraints": {
+    "referencesZero": [
+      [
+        0,
+        0
+      ]
+    ],
+    "referencesCoded": [
+      [
+        0,
+        20
+      ],
+      [
+        15,
+        50
+      ]
+    ],
+    "u_min": -100,
+    "u_max": 100,
+    "y_min": -100,
+    "y_max": 100
+  }
+}

@@ -1,0 +1,77 @@
+﻿
+--- I/O MPC (Ts = 0.02 s, d = 0, hi = 1, hp = 3, hc = 3, lambda = 0.8) ---
+A =
+    1.0000   -1.5463    0.5646
+
+B =
+    0.3379    0.2793
+
+E =
+    1.0000    2.5463    4.3726
+
+F =
+    2.5463   -2.1109    0.5646
+    4.3726   -4.8102    1.4376
+    6.3235   -7.7923    2.4688
+
+G =
+    0.3379         0         0
+    1.1396    0.3379         0
+    2.1886    1.1396    0.3379
+
+H =
+    0.2793
+    0.7113
+    1.2214
+
+R =
+    1.0000    0.4446
+
+S =
+    2.5735   -2.9327    0.8987
+
+T =
+    0.2090    0.2247    0.1059
+
+S(1) = 0.5396, T(1) = 0.5396
+Actuator limits applied in the loop: no (unconstrained I/O law)
+LAB IO UNSAT: umax=39.7721 umin=-6.2009 ymax=207.1083 jump=21.2442 fields=[cfg tfc tfd A B C D d hi hp hc lambda saturation uMin uMax E F G H gamma R S T uHist yHist wHist t]
+
+--- I/O MPC (Ts = 0.02 s, d = 0, hi = 1, hp = 3, hc = 3, lambda = 0.8) ---
+A =
+    1.0000   -1.5463    0.5646
+
+B =
+    0.3379    0.2793
+
+E =
+    1.0000    2.5463    4.3726
+
+F =
+    2.5463   -2.1109    0.5646
+    4.3726   -4.8102    1.4376
+    6.3235   -7.7923    2.4688
+
+G =
+    0.3379         0         0
+    1.1396    0.3379         0
+    2.1886    1.1396    0.3379
+
+H =
+    0.2793
+    0.7113
+    1.2214
+
+R =
+    1.0000    0.4446
+
+S =
+    2.5735   -2.9327    0.8987
+
+T =
+    0.2090    0.2247    0.1059
+
+S(1) = 0.5396, T(1) = 0.5396
+Actuator limits applied in the loop: [-15, 15]
+LAB IO SAT: sat=1 uMin=-15 uMax=15 umax=15.0000 ymax=202.5974 jump=12.0273
+PRJ OLD-TUNING SS N=10: fields=[cfg ssc ssd Ad Bd Cd KMPC refSchedule xInf uInf runMode unconstrained]
